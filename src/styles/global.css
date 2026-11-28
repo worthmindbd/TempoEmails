@@ -18,7 +18,7 @@
   --ink: #1b1916;
   --ink-2: #3d3934;
   --muted: #6b655d;
-  --subtle: #8f897f;
+  --subtle: #6f6960;
   --line: rgba(27, 25, 22, 0.09);
   --line-strong: rgba(27, 25, 22, 0.16);
 
@@ -29,6 +29,7 @@
   --brand: #ea2804;
   --brand-glow: #ff6a3d;
   --success: #23885a;
+  --warning: #b7791f;
   --danger: #c81e3a;
 
   --shadow-tint: 40 24 12;
@@ -48,7 +49,7 @@ html.dark {
   --ink: #f5f2ed;
   --ink-2: #d9d4cc;
   --muted: #a39c92;
-  --subtle: #7c766d;
+  --subtle: #928b80;
   --line: rgba(245, 242, 237, 0.08);
   --line-strong: rgba(245, 242, 237, 0.15);
 
@@ -56,6 +57,7 @@ html.dark {
   --accent-hover: #f0400f;
   --accent-text: #ff7a4f;
   --success: #3fbf86;
+  --warning: #e3a03b;
   --danger: #ff6b6b;
 
   --shadow-tint: 0 0 0;
@@ -82,6 +84,7 @@ html.dark {
   --color-brand: var(--brand);
   --color-brand-glow: var(--brand-glow);
   --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-danger: var(--danger);
 
   --shadow-soft: var(--shadow-sm);
@@ -136,7 +139,6 @@ select {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 ::selection {
@@ -646,25 +648,36 @@ html.dark .bg-atmosphere {
 
 /* --------------------------------------------------------- scrollbar */
 
+:root {
+  --scrollbar-thumb: color-mix(in srgb, var(--ink) 26%, transparent);
+  --scrollbar-track: transparent;
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--ink) 18%, transparent);
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
 }
 
 /* Respect users who prefer reduced motion (reveals, pulses, marquee). */
@@ -739,6 +752,232 @@ html.dark .bg-atmosphere {
 
     .dialog-panel {
       padding: 1.75rem;
+    }
+  }
+
+  /* Shared form inputs + toast pills + custom select control */
+  .field-control {
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: max(1rem, 0.9375rem);
+    color: var(--ink);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .field-control::placeholder {
+    color: var(--subtle);
+  }
+
+  .field-control:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    .field-control:focus-visible {
+      outline: 2px solid CanvasText;
+    }
+  }
+
+  .field-control:user-invalid {
+    border-color: color-mix(in srgb, var(--danger) 65%, transparent);
+  }
+
+  .no-native-reveal::-ms-reveal,
+  .no-native-reveal::-ms-clear {
+    display: none;
+  }
+
+  .toast-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.625rem;
+    padding-inline-start: 0.875rem;
+    padding-inline-end: 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f5f2ed;
+    background: rgba(31, 28, 25, 0.95);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    max-width: 100%;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .toast-pill-icon-success {
+    color: #3fbf86;
+  }
+
+  .toast-pill-icon-error {
+    color: #ff6b6b;
+  }
+
+  /* Custom select control + branded picker (progressive enhancement via base-select) */
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-control {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-height: 3rem;
+    padding-block: 0.625rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .select-control:hover {
+    border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+
+  .select-control:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    .select-control:focus-visible {
+      outline: 2px solid CanvasText;
+    }
+  }
+
+  .select-control optgroup {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .select-control option {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .select-fallback-chevron {
+    position: absolute;
+    inset-inline-end: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--muted);
+  }
+
+  @supports (appearance: base-select) {
+    .select-control,
+    .select-control::picker(select) {
+      appearance: base-select;
+    }
+
+    .select-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline-end: 0.875rem;
+    }
+
+    .select-fallback-chevron {
+      display: none;
+    }
+
+    .select-control::picker-icon {
+      color: var(--muted);
+      transition: transform 0.2s var(--ease-out-expo);
+    }
+
+    .select-control:open::picker-icon {
+      transform: rotate(180deg);
+    }
+
+    .select-control::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.375rem;
+      max-height: 18rem;
+      overflow-y: auto;
+      border-radius: 1rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--highlight), var(--shadow-lg);
+      font-family: var(--font-mono);
+    }
+
+    .select-control optgroup {
+      padding-block: 0.25rem;
+      background: transparent;
+    }
+
+    .select-control optgroup::before,
+    .select-control optgroup legend {
+      padding: 0.375rem 0.625rem 0.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+
+    .select-control option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.625rem;
+      font-size: 0.875rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .select-control option:hover,
+    .select-control option:focus-visible {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+
+    .select-control option:checked {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .select-control option::checkmark {
+      color: var(--accent-text);
+      margin-inline-start: auto;
+      order: 2;
+    }
+
+    .select-control option:disabled {
+      color: var(--subtle);
+      cursor: not-allowed;
     }
   }
 }

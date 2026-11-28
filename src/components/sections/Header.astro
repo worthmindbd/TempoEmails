@@ -241,10 +241,11 @@ const navLinks = [
       }
     });
 
-    // Close on Escape key
+    // Close on Escape key and return focus to the menu toggle
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !mobileNavDrawer?.classList.contains('hidden')) {
         toggleMobileMenu(false);
+        (mobileMenuToggle as HTMLElement | null)?.focus();
       }
     });
   }

@@ -227,20 +227,33 @@ const faqSchema = {
   import { copyToClipboard } from '../lib/utils/clipboard';
 
   // Copy email to clipboard with toast notification
-  document.querySelectorAll<HTMLButtonElement>('.copy-email-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const email = btn.getAttribute('data-copy-email');
-      if (!email) return;
+  function setupContactCopy() {
+    const timers = new WeakMap<HTMLButtonElement, number>();
+    document.querySelectorAll<HTMLButtonElement>('.copy-email-btn').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.dataset.originalLabel = btn.textContent || '';
 
-      const toastMsg = (btn.dataset.copiedToast || 'Copied {email} to clipboard!').replace('{email}', email);
-      const ok = await copyToClipboard(email, toastMsg);
-      if (ok) {
-        const originalText = btn.textContent;
-        btn.textContent = btn.dataset.copiedText || 'Copied!';
-        setTimeout(() => {
-          btn.textContent = originalText;
-        }, 2000);
-      }
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email');
+        if (!email) return;
+
+        const toastMsg = (btn.dataset.copiedToast || 'Copied {email} to clipboard!').replace('{email}', email);
+        const ok = await copyToClipboard(email, toastMsg);
+        if (ok) {
+          const prev = timers.get(btn);
+          if (prev) clearTimeout(prev);
+          btn.textContent = btn.dataset.copiedText || 'Copied!';
+          const timer = window.setTimeout(() => {
+            btn.textContent = btn.dataset.originalLabel || '';
+            timers.delete(btn);
+          }, 2000);
+          timers.set(btn, timer);
+        }
+      });
     });
-  });
+  }
+
+  setupContactCopy();
+  document.addEventListener('astro:page-load', setupContactCopy);
 </script>

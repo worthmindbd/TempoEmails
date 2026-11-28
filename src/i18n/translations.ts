@@ -100,17 +100,11 @@ export interface TranslationSchema {
     create: string;
   };
   accessModal: {
-    title: string;
-    credentialsDesc: string;
     addressLabel: string;
     passwordLabel: string;
     showPassword: string;
     hidePassword: string;
     copyPassword: string;
-    copyLogin: string;
-    noPasswordPublic: string;
-    noPasswordExpiring: string;
-    noPasswordMock: string;
     loginTitle: string;
     loginDesc: string;
     loginButton: string;
@@ -418,17 +412,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "Could not load domains. Please try again"
     },
     "accessModal": {
-      "title": "Inbox login",
-      "credentialsDesc": "Save this password. With it you can open this inbox again later, in any browser or device.",
       "addressLabel": "Email address",
       "passwordLabel": "Password",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "copyPassword": "Copy password",
-      "copyLogin": "Copy address & password",
-      "noPasswordPublic": "{provider} inboxes have no password: anyone who knows the address can open them.",
-      "noPasswordExpiring": "TempMail.lol inboxes have no password and expire after about an hour.",
-      "noPasswordMock": "This simulated inbox has no password.",
       "loginTitle": "Open an existing inbox",
       "loginDesc": "Works for Mail.tm and Mail.gw addresses.",
       "loginButton": "Open inbox"
@@ -632,7 +620,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "Can I choose my own custom temp mail username and domain?",
       "a5": "Yes. Click \"Custom\", type a username and pick one of the domains currently offered by Mail.tm, Mail.gw, Inboxes or Guerrilla Mail. If the name is taken, try another.",
       "q6": "Is it free, and who can read my messages?",
-      "a6": "It's free and there's nothing to register. Messages are held by the provider that hosts the address and cached in your browser. Mail.tm and Mail.gw inboxes are protected by a password (see \"Access\"); Inboxes, Guerrilla Mail and TempMail.lol addresses can be read by anyone who knows them. Don't use a temporary address for anything sensitive."
+      "a6": "It's free and there's nothing to register. Messages are held by the provider that hosts the address and cached in your browser. Mail.tm and Mail.gw inboxes are protected by a password shown beside the address; Inboxes, Guerrilla Mail and TempMail.lol addresses can be read by anyone who knows them. Don't use a temporary address for anything sensitive."
     },
     "cta": {
       "title": "Your inbox is already live.",
@@ -808,17 +796,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "No se pudieron cargar los dominios; inténtalo de nuevo"
     },
     "accessModal": {
-      "title": "Acceso al buzón",
-      "credentialsDesc": "Guarda esta contraseña. Con ella podrás volver a abrir este buzón más tarde, en cualquier navegador o dispositivo.",
       "addressLabel": "Correo electrónico",
       "passwordLabel": "Contraseña",
       "showPassword": "Mostrar contraseña",
       "hidePassword": "Ocultar contraseña",
       "copyPassword": "Copiar contraseña",
-      "copyLogin": "Copiar dirección y contraseña",
-      "noPasswordPublic": "Los buzones de {provider} no tienen contraseña: cualquiera que conozca la dirección puede abrirlos.",
-      "noPasswordExpiring": "Los buzones de TempMail.lol no tienen contraseña y caducan en aproximadamente una hora.",
-      "noPasswordMock": "Este buzón simulado no tiene contraseña.",
       "loginTitle": "Abrir un buzón existente",
       "loginDesc": "Funciona con direcciones de Mail.tm y Mail.gw.",
       "loginButton": "Abrir buzón"
@@ -1022,7 +1004,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "¿Puedo elegir mi propio nombre de usuario y dominio?",
       "a5": "Sí. Pulsa \"Personalizar\", escribe un nombre de usuario y elige uno de los dominios que ofrecen ahora Mail.tm, Mail.gw, Inboxes o Guerrilla Mail. Si el nombre ya está ocupado, prueba otro.",
       "q6": "¿Es gratis y quién puede leer mis mensajes?",
-      "a6": "Es gratis y no hay nada que registrar. Los mensajes los guarda el proveedor de la dirección y se almacenan en caché en tu navegador. Las bandejas de Mail.tm y Mail.gw están protegidas con contraseña (ver \"Acceso\"); las direcciones de Inboxes, Guerrilla Mail y TempMail.lol las puede leer cualquiera que las conozca. No uses una dirección temporal para nada delicado."
+      "a6": "Es gratis y no hay nada que registrar. Los mensajes los guarda el proveedor de la dirección y se almacenan en caché en tu navegador. Las bandejas de Mail.tm y Mail.gw están protegidas con una contraseña que aparece junto a la dirección; las direcciones de Inboxes, Guerrilla Mail y TempMail.lol las puede leer cualquiera que las conozca. No uses una dirección temporal para nada delicado."
     },
     "cta": {
       "title": "Tu bandeja ya está activa.",
@@ -1198,17 +1180,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "Não foi possível carregar os domínios. Tente novamente"
     },
     "accessModal": {
-      "title": "Acesso à caixa de entrada",
-      "credentialsDesc": "Guarde esta senha. Com ela você pode abrir esta caixa de entrada novamente depois, em qualquer navegador ou dispositivo.",
       "addressLabel": "Endereço de e-mail",
       "passwordLabel": "Senha",
       "showPassword": "Mostrar senha",
       "hidePassword": "Ocultar senha",
       "copyPassword": "Copiar senha",
-      "copyLogin": "Copiar endereço e senha",
-      "noPasswordPublic": "As caixas de entrada do {provider} não têm senha: qualquer pessoa que saiba o endereço pode abri-las.",
-      "noPasswordExpiring": "As caixas de entrada do TempMail.lol não têm senha e expiram em cerca de uma hora.",
-      "noPasswordMock": "Esta caixa de entrada simulada não tem senha.",
       "loginTitle": "Abrir uma caixa de entrada existente",
       "loginDesc": "Funciona com endereços Mail.tm e Mail.gw.",
       "loginButton": "Abrir caixa de entrada"
@@ -1412,7 +1388,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "Posso escolher um nome de usuário personalizado?",
       "a5": "Sim. Clique em \"Personalizar\", digite um nome de usuário e escolha um dos domínios oferecidos no momento pelo Mail.tm, Mail.gw, Inboxes ou Guerrilla Mail. Se o nome já estiver em uso, tente outro.",
       "q6": "É grátis? Quem pode ler minhas mensagens?",
-      "a6": "É grátis e não há nada para cadastrar. As mensagens ficam com o provedor do endereço e em cache no seu navegador. As caixas do Mail.tm e do Mail.gw são protegidas por senha (veja \"Acesso\"); endereços do Inboxes, Guerrilla Mail e TempMail.lol podem ser lidos por qualquer pessoa que os conheça. Não use um endereço temporário para nada sensível."
+      "a6": "É grátis e não há nada para cadastrar. As mensagens ficam com o provedor do endereço e em cache no seu navegador. As caixas do Mail.tm e do Mail.gw são protegidas por uma senha exibida ao lado do endereço; endereços do Inboxes, Guerrilla Mail e TempMail.lol podem ser lidos por qualquer pessoa que os conheça. Não use um endereço temporário para nada sensível."
     },
     "cta": {
       "title": "Sua caixa de entrada já está ativa.",
@@ -1588,17 +1564,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "Impossible de charger les domaines. Veuillez réessayer"
     },
     "accessModal": {
-      "title": "Connexion à la boîte",
-      "credentialsDesc": "Conservez ce mot de passe. Il vous permet de rouvrir cette boîte plus tard, depuis n'importe quel navigateur ou appareil.",
       "addressLabel": "Adresse e-mail",
       "passwordLabel": "Mot de passe",
       "showPassword": "Afficher le mot de passe",
       "hidePassword": "Masquer le mot de passe",
       "copyPassword": "Copier le mot de passe",
-      "copyLogin": "Copier l'adresse et le mot de passe",
-      "noPasswordPublic": "Les boîtes {provider} n'ont pas de mot de passe : toute personne connaissant l'adresse peut les ouvrir.",
-      "noPasswordExpiring": "Les boîtes TempMail.lol n'ont pas de mot de passe et expirent au bout d'environ une heure.",
-      "noPasswordMock": "Cette boîte simulée n'a pas de mot de passe.",
       "loginTitle": "Ouvrir une boîte existante",
       "loginDesc": "Fonctionne avec les adresses Mail.tm et Mail.gw.",
       "loginButton": "Ouvrir la boîte"
@@ -1802,7 +1772,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "Puis-je choisir un identifiant personnalisé ?",
       "a5": "Oui. Cliquez sur « Personnaliser », saisissez un nom d’utilisateur et choisissez l’un des domaines proposés en ce moment par Mail.tm, Mail.gw, Inboxes ou Guerrilla Mail. Si le nom est déjà pris, essayez-en un autre.",
       "q6": "Est-ce gratuit, et qui peut lire mes messages ?",
-      "a6": "C’est gratuit et il n’y a rien à créer. Les messages sont conservés par le fournisseur de l’adresse et mis en cache dans votre navigateur. Les boîtes Mail.tm et Mail.gw sont protégées par un mot de passe (voir « Accès ») ; les adresses Inboxes, Guerrilla Mail et TempMail.lol peuvent être lues par quiconque les connaît. N’utilisez pas d’adresse temporaire pour quoi que ce soit de sensible."
+      "a6": "C’est gratuit et il n’y a rien à créer. Les messages sont conservés par le fournisseur de l’adresse et mis en cache dans votre navigateur. Les boîtes Mail.tm et Mail.gw sont protégées par un mot de passe affiché à côté de l’adresse ; les adresses Inboxes, Guerrilla Mail et TempMail.lol peuvent être lues par quiconque les connaît. N’utilisez pas d’adresse temporaire pour quoi que ce soit de sensible."
     },
     "cta": {
       "title": "Votre boîte est déjà active.",
@@ -1978,17 +1948,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "Domains konnten nicht geladen werden. Bitte erneut versuchen"
     },
     "accessModal": {
-      "title": "Postfach-Login",
-      "credentialsDesc": "Speichere dieses Passwort. Damit kannst du dieses Postfach später in jedem Browser und auf jedem Gerät wieder öffnen.",
       "addressLabel": "E-Mail-Adresse",
       "passwordLabel": "Passwort",
       "showPassword": "Passwort anzeigen",
       "hidePassword": "Passwort verbergen",
       "copyPassword": "Passwort kopieren",
-      "copyLogin": "Adresse & Passwort kopieren",
-      "noPasswordPublic": "{provider}-Postfächer haben kein Passwort: Jeder, der die Adresse kennt, kann sie öffnen.",
-      "noPasswordExpiring": "TempMail.lol-Postfächer haben kein Passwort und laufen nach etwa einer Stunde ab.",
-      "noPasswordMock": "Dieses simulierte Postfach hat kein Passwort.",
       "loginTitle": "Bestehendes Postfach öffnen",
       "loginDesc": "Funktioniert mit Mail.tm- und Mail.gw-Adressen.",
       "loginButton": "Postfach öffnen"
@@ -2192,7 +2156,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "Kann ich eine eigene Wunsch-Email wählen?",
       "a5": "Ja. Klicken Sie auf „Anpassen“, geben Sie einen Benutzernamen ein und wählen Sie eine der Domains, die Mail.tm, Mail.gw, Inboxes oder Guerrilla Mail gerade anbieten. Ist der Name vergeben, versuchen Sie einen anderen.",
       "q6": "Ist es kostenlos, und wer kann meine Nachrichten lesen?",
-      "a6": "Es ist kostenlos, und Sie müssen nichts registrieren. Die Nachrichten liegen beim Anbieter der Adresse und im Cache Ihres Browsers. Postfächer von Mail.tm und Mail.gw sind passwortgeschützt (siehe „Zugang“); Adressen von Inboxes, Guerrilla Mail und TempMail.lol kann jeder lesen, der sie kennt. Verwenden Sie eine temporäre Adresse nicht für Vertrauliches."
+      "a6": "Es ist kostenlos, und Sie müssen nichts registrieren. Die Nachrichten liegen beim Anbieter der Adresse und im Cache Ihres Browsers. Postfächer von Mail.tm und Mail.gw sind durch ein Passwort geschützt, das direkt neben der Adresse angezeigt wird; Adressen von Inboxes, Guerrilla Mail und TempMail.lol kann jeder lesen, der sie kennt. Verwenden Sie eine temporäre Adresse nicht für Vertrauliches."
     },
     "cta": {
       "title": "Ihr Postfach ist schon aktiv.",
@@ -2368,17 +2332,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "ドメインを読み込めませんでした。再試行してください"
     },
     "accessModal": {
-      "title": "受信箱ログイン",
-      "credentialsDesc": "このパスワードを保存してください。後から、どのブラウザや端末でもこの受信箱を開き直せます。",
       "addressLabel": "メールアドレス",
       "passwordLabel": "パスワード",
       "showPassword": "パスワードを表示",
       "hidePassword": "パスワードを隠す",
       "copyPassword": "パスワードをコピー",
-      "copyLogin": "アドレスとパスワードをコピー",
-      "noPasswordPublic": "{provider} の受信箱にはパスワードがありません。アドレスを知っていれば誰でも開けます。",
-      "noPasswordExpiring": "TempMail.lol の受信箱にはパスワードがなく、約1時間で期限切れになります。",
-      "noPasswordMock": "このシミュレーション受信箱にはパスワードがありません。",
       "loginTitle": "既存の受信箱を開く",
       "loginDesc": "Mail.tm と Mail.gw のアドレスで使えます。",
       "loginButton": "受信箱を開く"
@@ -2582,7 +2540,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "自分の好きなユーザー名を選べますか？",
       "a5": "はい。「カスタム」をクリックしてユーザー名を入力し、Mail.tm、Mail.gw、Inboxes、Guerrilla Mailが現在提供しているドメインから選んでください。名前が使用済みの場合は別の名前をお試しください。",
       "q6": "無料ですか？ メッセージは誰が読めますか？",
-      "a6": "無料で、登録も不要です。メッセージはアドレスを提供するメールサービスに保管され、ブラウザにもキャッシュされます。Mail.tmとMail.gwの受信箱はパスワードで保護されています（「パスワード」ボタンから確認できます）。Inboxes、Guerrilla Mail、TempMail.lolのアドレスは、アドレスを知っている人なら誰でも読めます。重要な用途には使わないでください。"
+      "a6": "無料で、登録も不要です。メッセージはアドレスを提供するメールサービスに保管され、ブラウザにもキャッシュされます。Mail.tmとMail.gwの受信箱はアドレスの横に表示されるパスワードで保護されています。Inboxes、Guerrilla Mail、TempMail.lolのアドレスは、アドレスを知っている人なら誰でも読めます。重要な用途には使わないでください。"
     },
     "cta": {
       "title": "受信箱はすでに稼働中です。",
@@ -2758,17 +2716,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "تعذّر تحميل النطاقات. يرجى المحاولة مرة أخرى"
     },
     "accessModal": {
-      "title": "الدخول إلى صندوق البريد",
-      "credentialsDesc": "احفظ كلمة المرور هذه. ستتمكن بها من فتح صندوق البريد هذا لاحقًا من أي متصفح أو جهاز.",
       "addressLabel": "عنوان البريد الإلكتروني",
       "passwordLabel": "كلمة المرور",
       "showPassword": "إظهار كلمة المرور",
       "hidePassword": "إخفاء كلمة المرور",
       "copyPassword": "نسخ كلمة المرور",
-      "copyLogin": "نسخ العنوان وكلمة المرور",
-      "noPasswordPublic": "صناديق {provider} بلا كلمة مرور: يمكن لأي شخص يعرف العنوان فتحها.",
-      "noPasswordExpiring": "صناديق TempMail.lol بلا كلمة مرور وتنتهي صلاحيتها بعد نحو ساعة.",
-      "noPasswordMock": "صندوق البريد التجريبي هذا بلا كلمة مرور.",
       "loginTitle": "فتح صندوق بريد موجود",
       "loginDesc": "يعمل مع عناوين Mail.tm وMail.gw.",
       "loginButton": "فتح الصندوق"
@@ -2972,7 +2924,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "هل يمكنني اختيار اسم مستخدم مخصص؟",
       "a5": "نعم. اضغط «اسم مخصص» واكتب اسم مستخدم واختر أحد النطاقات التي يوفرها حاليًا Mail.tm أو Mail.gw أو Inboxes أو Guerrilla Mail. إذا كان الاسم مستخدمًا، فجرّب اسمًا آخر.",
       "q6": "هل الخدمة مجانية، ومن يمكنه قراءة رسائلي؟",
-      "a6": "الخدمة مجانية ولا يوجد ما تسجّل فيه. تُحفظ الرسائل لدى المزود الذي يستضيف العنوان وتُخزَّن مؤقتًا في متصفحك. صناديق Mail.tm وMail.gw محمية بكلمة مرور (انظر «الدخول»)، أما عناوين Inboxes وGuerrilla Mail وTempMail.lol فيمكن لأي شخص يعرفها قراءتها. لا تستخدم عنوانًا مؤقتًا لأي شيء حساس."
+      "a6": "الخدمة مجانية ولا يوجد ما تسجّل فيه. تُحفظ الرسائل لدى المزود الذي يستضيف العنوان وتُخزَّن مؤقتًا في متصفحك. صناديق Mail.tm وMail.gw محمية بكلمة مرور تظهر بجانب العنوان، أما عناوين Inboxes وGuerrilla Mail وTempMail.lol فيمكن لأي شخص يعرفها قراءتها. لا تستخدم عنوانًا مؤقتًا لأي شيء حساس."
     },
     "cta": {
       "title": "صندوق بريدك جاهز بالفعل.",
@@ -3148,17 +3100,11 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "domainsFailed": "Domain tidak dapat dimuat. Silakan coba lagi"
     },
     "accessModal": {
-      "title": "Login kotak masuk",
-      "credentialsDesc": "Simpan kata sandi ini. Dengan kata sandi ini Anda bisa membuka kotak masuk ini lagi nanti, di browser atau perangkat mana pun.",
       "addressLabel": "Alamat email",
       "passwordLabel": "Kata sandi",
       "showPassword": "Tampilkan kata sandi",
       "hidePassword": "Sembunyikan kata sandi",
       "copyPassword": "Salin kata sandi",
-      "copyLogin": "Salin alamat & kata sandi",
-      "noPasswordPublic": "Kotak masuk {provider} tidak memiliki kata sandi: siapa pun yang tahu alamatnya bisa membukanya.",
-      "noPasswordExpiring": "Kotak masuk TempMail.lol tidak memiliki kata sandi dan kedaluwarsa setelah sekitar satu jam.",
-      "noPasswordMock": "Kotak masuk simulasi ini tidak memiliki kata sandi.",
       "loginTitle": "Buka kotak masuk yang ada",
       "loginDesc": "Berfungsi untuk alamat Mail.tm dan Mail.gw.",
       "loginButton": "Buka kotak masuk"
@@ -3362,7 +3308,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "q5": "Bisakah saya memilih username sendiri?",
       "a5": "Ya. Klik \"Kustom\", ketik nama pengguna, lalu pilih salah satu domain yang saat ini disediakan Mail.tm, Mail.gw, Inboxes, atau Guerrilla Mail. Jika nama sudah dipakai, coba nama lain.",
       "q6": "Apakah gratis, dan siapa yang bisa membaca pesan saya?",
-      "a6": "Gratis dan tidak ada yang perlu didaftarkan. Pesan disimpan oleh penyedia alamat tersebut dan di-cache di browser Anda. Kotak masuk Mail.tm dan Mail.gw dilindungi kata sandi (lihat \"Sandi\"); alamat Inboxes, Guerrilla Mail, dan TempMail.lol bisa dibaca siapa pun yang mengetahuinya. Jangan gunakan alamat sementara untuk hal yang sensitif."
+      "a6": "Gratis dan tidak ada yang perlu didaftarkan. Pesan disimpan oleh penyedia alamat tersebut dan di-cache di browser Anda. Kotak masuk Mail.tm dan Mail.gw dilindungi kata sandi yang ditampilkan di samping alamat; alamat Inboxes, Guerrilla Mail, dan TempMail.lol bisa dibaca siapa pun yang mengetahuinya. Jangan gunakan alamat sementara untuk hal yang sensitif."
     },
     "cta": {
       "title": "Kotak masuk Anda sudah aktif.",

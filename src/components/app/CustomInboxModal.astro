@@ -9,9 +9,6 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 const t = useTranslation(locale);
-
-const field =
-  'w-full h-12 px-4 rounded-xl bg-surface border border-line-strong text-[15px] font-mono text-ink placeholder:text-subtle transition-shadow focus:outline-none focus:border-accent/60 focus:ring-4 focus:ring-accent/12';
 ---
 
 <div
@@ -33,22 +30,30 @@ const field =
         <input
           type="text"
           id="custom-prefix-input"
+          name="username"
           required
           maxlength="48"
           autocomplete="off"
-          autocapitalize="off"
+          autocorrect="off"
+          autocapitalize="none"
           spellcheck="false"
+          enterkeyhint="done"
           placeholder={t.customModal.usernamePlaceholder}
           pattern="[a-zA-Z0-9._-]+"
-          class:list={[field, 'user-invalid:border-danger/60']}
+          class="field-control"
         />
       </div>
 
       <div>
         <label for="custom-domain-select" class="block text-sm font-medium text-ink mb-1.5">{t.customModal.domainLabel}</label>
-        <select id="custom-domain-select" class={field}>
-          <option value="" disabled selected>{t.customModal.loadingDomains}</option>
-        </select>
+        <div class="select-wrap">
+          <select id="custom-domain-select" name="domain" class="select-control">
+            <option value="" disabled selected>{t.customModal.loadingDomains}</option>
+          </select>
+          <svg class="select-fallback-chevron w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </div>
       </div>
 
       <div class="rounded-xl surface-inset px-4 py-3 text-sm text-muted flex flex-wrap items-baseline gap-x-2">

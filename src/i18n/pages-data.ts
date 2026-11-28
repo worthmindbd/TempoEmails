@@ -112,7 +112,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "Passwords Where Providers Offer Them",
-        desc: "Mail.tm and Mail.gw inboxes come with a password, shown under Access. Use it to open the same inbox later in another browser or on another device.",
+        desc: "Mail.tm and Mail.gw inboxes come with a password, shown right beside the address. Use it with Access to open the same inbox later in another browser or device.",
       },
     ],
     principlesHeading: "Our Privacy Principles",
@@ -164,7 +164,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "Contraseña cuando el proveedor la ofrece",
-        desc: "Las bandejas de Mail.tm y Mail.gw incluyen una contraseña, visible en Acceso. Con ella puede abrir la misma bandeja más tarde en otro navegador o dispositivo.",
+        desc: "Las bandejas de Mail.tm y Mail.gw incluyen una contraseña, visible junto a la dirección. Úsala desde Acceso para abrir la misma bandeja más tarde en otro navegador o dispositivo.",
       },
     ],
     principlesHeading: "Nuestros principios de privacidad",
@@ -216,7 +216,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "Senha quando o provedor oferece",
-        desc: "As caixas do Mail.tm e do Mail.gw vêm com uma senha, exibida em Acesso. Com ela você abre a mesma caixa depois em outro navegador ou aparelho.",
+        desc: "As caixas do Mail.tm e do Mail.gw vêm com uma senha, exibida ao lado do endereço. Use-a em Acesso para abrir a mesma caixa depois em outro navegador ou aparelho.",
       },
     ],
     principlesHeading: "Nossos Princípios de Privacidade",
@@ -268,7 +268,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "Un mot de passe quand le fournisseur le permet",
-        desc: "Les boîtes Mail.tm et Mail.gw ont un mot de passe, visible sous Accès. Il permet de rouvrir la même boîte plus tard dans un autre navigateur ou sur un autre appareil.",
+        desc: "Les boîtes Mail.tm et Mail.gw ont un mot de passe, affiché à côté de l’adresse. Utilisez-le via Accès pour rouvrir la même boîte plus tard dans un autre navigateur ou appareil.",
       },
     ],
     principlesHeading: "Nos principes fondamentaux de confidentialité",
@@ -320,7 +320,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "Passwort, wo der Anbieter eins hat",
-        desc: "Postfächer von Mail.tm und Mail.gw haben ein Passwort, das unter „Zugang“ angezeigt wird. Damit öffnen Sie dasselbe Postfach später in einem anderen Browser oder auf einem anderen Gerät.",
+        desc: "Postfächer von Mail.tm und Mail.gw haben ein Passwort, das direkt neben der Adresse steht. Über „Zugang“ öffnen Sie dasselbe Postfach später in einem anderen Browser oder Gerät.",
       },
     ],
     principlesHeading: "Unsere Datenschutz-Grundsätze",
@@ -372,7 +372,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "パスワード付きの受信箱",
-        desc: "Mail.tmとMail.gwの受信箱にはパスワードがあり、「パスワード」ボタンから確認できます。これを使えば、別のブラウザや端末から同じ受信箱を後で開けます。",
+        desc: "Mail.tmとMail.gwの受信箱にはパスワードがあり、アドレスの横に表示されます。「ログイン」から別のブラウザや端末でも同じ受信箱を開けます。",
       },
     ],
     principlesHeading: "プライバシーに関する私たちの信条",
@@ -424,7 +424,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "كلمة مرور حين يوفرها المزود",
-        desc: "صناديق Mail.tm وMail.gw تأتي بكلمة مرور تظهر في «الدخول». استخدمها لفتح الصندوق نفسه لاحقًا من متصفح أو جهاز آخر.",
+        desc: "صناديق Mail.tm وMail.gw تأتي بكلمة مرور تظهر بجانب العنوان مباشرة. استخدمها عبر «الدخول» لفتح الصندوق نفسه لاحقًا من متصفح أو جهاز آخر.",
       },
     ],
     principlesHeading: "مبادئ الخصوصية لدينا",
@@ -476,7 +476,7 @@ export const ABOUT_PAGE_CONTENT: Record<Locale, AboutPageData> = {
       },
       {
         title: "Kata Sandi Jika Penyedia Menyediakannya",
-        desc: "Kotak masuk Mail.tm dan Mail.gw dilengkapi kata sandi yang terlihat di menu Sandi. Gunakan untuk membuka kotak masuk yang sama nanti di browser atau perangkat lain.",
+        desc: "Kotak masuk Mail.tm dan Mail.gw dilengkapi kata sandi yang terlihat tepat di samping alamat. Gunakan lewat menu Akses untuk membuka kotak masuk yang sama nanti di browser atau perangkat lain.",
       },
     ],
     principlesHeading: "Prinsip Privasi Kami",
@@ -555,7 +555,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "Can I get back an inbox I deleted or that expired?",
-        a: "Only Mail.tm and Mail.gw inboxes can be reopened, using the password shown under Access (choose 'Open an existing inbox' in that dialog), and only while the provider still has the inbox. We don't keep copies of messages, so mail that is gone from the provider and from your browser can't be recovered.",
+        a: "Only Mail.tm and Mail.gw inboxes can be reopened, using the password shown beside the address (open 'Access' to sign in to an existing inbox), and only while the provider still has the inbox. We don't keep copies of messages, so mail that is gone from the provider and from your browser can't be recovered.",
       },
       {
         q: "How do I report abuse, phishing, or send a DMCA notice?",
@@ -669,7 +669,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "¿Puedo recuperar una bandeja eliminada o caducada?",
-        a: "Solo se pueden volver a abrir las bandejas de Mail.tm y Mail.gw, con la contraseña que aparece en Acceso (elija 'Abrir un buzón existente' en ese diálogo), y solo mientras el proveedor conserve la bandeja. No guardamos copias de los mensajes, así que el correo que ya no está ni en el proveedor ni en su navegador no se puede recuperar.",
+        a: "Solo se pueden volver a abrir las bandejas de Mail.tm y Mail.gw, con la contraseña que aparece junto a la dirección (abra 'Acceso' para iniciar sesión en un buzón existente), y solo mientras el proveedor conserve la bandeja. No guardamos copias de los mensajes, así que el correo que ya no está ni en el proveedor ni en su navegador no se puede recuperar.",
       },
       {
         q: "¿Cómo reporto abusos, phishing o envío avisos DMCA?",
@@ -783,7 +783,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "Posso recuperar uma caixa que apaguei ou que expirou?",
-        a: "Só as caixas do Mail.tm e do Mail.gw podem ser reabertas, com a senha exibida em Acesso (escolha 'Abrir uma caixa de entrada existente' nessa janela), e apenas enquanto o provedor ainda tiver a caixa. Não guardamos cópias das mensagens, então e-mails que já não estão no provedor nem no seu navegador não podem ser recuperados.",
+        a: "Só as caixas do Mail.tm e do Mail.gw podem ser reabertas, com a senha exibida ao lado do endereço (abra 'Acesso' para entrar em uma caixa existente), e apenas enquanto o provedor ainda tiver a caixa. Não guardamos cópias das mensagens, então e-mails que já não estão no provedor nem no seu navegador não podem ser recuperados.",
       },
       {
         q: "Como denunciar abusos, phishing ou enviar avisos DMCA?",
@@ -897,7 +897,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "Puis-je récupérer une boîte supprimée ou expirée ?",
-        a: "Seules les boîtes Mail.tm et Mail.gw peuvent être rouvertes, avec le mot de passe affiché sous Accès (choisissez « Ouvrir une boîte existante » dans cette fenêtre), et seulement tant que le fournisseur conserve la boîte. Nous ne gardons pas de copie des messages : un email qui n’est plus ni chez le fournisseur ni dans votre navigateur ne peut pas être récupéré.",
+        a: "Seules les boîtes Mail.tm et Mail.gw peuvent être rouvertes, avec le mot de passe affiché à côté de l’adresse (ouvrez « Accès » pour ouvrir une boîte existante), et seulement tant que le fournisseur conserve la boîte. Nous ne gardons pas de copie des messages : un email qui n’est plus ni chez le fournisseur ni dans votre navigateur ne peut pas être récupéré.",
       },
       {
         q: "Comment signaler un abus ou envoyer une notification DMCA ?",
@@ -1011,7 +1011,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "Kann ich ein gelöschtes oder abgelaufenes Postfach zurückholen?",
-        a: "Nur Postfächer von Mail.tm und Mail.gw lassen sich wieder öffnen, mit dem Passwort unter „Zugang“ (dort „Bestehendes Postfach öffnen“ wählen), und nur solange der Anbieter das Postfach noch hat. Wir speichern keine Kopien von Nachrichten. Was weder beim Anbieter noch in Ihrem Browser liegt, lässt sich nicht wiederherstellen.",
+        a: "Nur Postfächer von Mail.tm und Mail.gw lassen sich wieder öffnen, mit dem Passwort direkt neben der Adresse (öffnen Sie „Zugang“, um ein bestehendes Postfach zu öffnen), und nur solange der Anbieter das Postfach noch hat. Wir speichern keine Kopien von Nachrichten. Was weder beim Anbieter noch in Ihrem Browser liegt, lässt sich nicht wiederherstellen.",
       },
       {
         q: "Wie melde ich Missbrauch oder reiche eine DMCA-Beschwerde ein?",
@@ -1125,7 +1125,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "هل يمكنني استعادة صندوق حذفته أو انتهت صلاحيته؟",
-        a: "يمكن إعادة فتح صناديق Mail.tm وMail.gw فقط، باستخدام كلمة المرور الظاهرة في «الدخول» (اختر «فتح صندوق بريد موجود» في تلك النافذة)، وما دام المزود محتفظًا بالصندوق. لا نحتفظ بنسخ من الرسائل، لذا لا يمكن استعادة بريد لم يعد موجودًا لدى المزود ولا في متصفحك.",
+        a: "يمكن إعادة فتح صناديق Mail.tm وMail.gw فقط، باستخدام كلمة المرور الظاهرة بجانب العنوان (افتح «الدخول» لفتح صندوق بريد موجود)، وما دام المزود محتفظًا بالصندوق. لا نحتفظ بنسخ من الرسائل، لذا لا يمكن استعادة بريد لم يعد موجودًا لدى المزود ولا في متصفحك.",
       },
       {
         q: "كيف أبلغ عن إساءة استخدام أو إرسال إشعار DMCA؟",
@@ -1239,7 +1239,7 @@ export const CONTACT_PAGE_CONTENT: Record<Locale, ContactPageData> = {
       },
       {
         q: "Bisakah saya memulihkan kotak masuk yang sudah dihapus atau kedaluwarsa?",
-        a: "Hanya kotak masuk Mail.tm dan Mail.gw yang bisa dibuka lagi, memakai kata sandi yang terlihat di menu Sandi (pilih 'Buka kotak masuk yang ada' di dialog itu), dan hanya selama penyedia masih menyimpan kotak masuk tersebut. Kami tidak menyimpan salinan pesan, jadi email yang sudah tidak ada di penyedia maupun di browser Anda tidak bisa dipulihkan.",
+        a: "Hanya kotak masuk Mail.tm dan Mail.gw yang bisa dibuka lagi, memakai kata sandi yang terlihat di samping alamat (buka 'Sandi' untuk membuka kotak masuk yang ada), dan hanya selama penyedia masih menyimpan kotak masuk tersebut. Kami tidak menyimpan salinan pesan, jadi email yang sudah tidak ada di penyedia maupun di browser Anda tidak bisa dipulihkan.",
       },
       {
         q: "Bagaimana cara melaporkan penyalahgunaan atau mengirim surat DMCA?",

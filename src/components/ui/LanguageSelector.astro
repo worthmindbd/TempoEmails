@@ -66,7 +66,7 @@ const pathname = Astro.url.pathname;
   <div
     class:list={[
       'lang-dropdown-menu hidden absolute z-50 w-60 max-h-80 overflow-y-auto rounded-2xl surface-raised p-1.5 transition-all duration-200 opacity-0 scale-95',
-      variant === 'footer' ? 'bottom-full mb-2 start-0 origin-bottom' : variant === 'drawer' ? 'bottom-full mb-2 inset-x-0 w-auto origin-bottom' : 'top-full mt-2 end-0 origin-top-right',
+      variant === 'footer' ? 'bottom-full mb-2 start-0 origin-bottom' : variant === 'drawer' ? 'bottom-full mb-2 inset-x-0 w-auto origin-bottom' : 'top-full mt-2 end-0 origin-top-right rtl:origin-top-left',
     ]}
     role="menu"
   >
@@ -160,6 +160,16 @@ const pathname = Astro.url.pathname;
         toggleMenu();
       });
 
+      trigger.addEventListener('keydown', (e: Event) => {
+        if ((e as KeyboardEvent).key === 'ArrowDown') {
+          (e as KeyboardEvent).preventDefault();
+          toggleMenu(true);
+          requestAnimationFrame(() => {
+            menu.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+          });
+        }
+      });
+
       // Close menu when clicking outside
       document.addEventListener('click', (e) => {
         if (!container.contains(e.target as Node)) {
@@ -173,6 +183,27 @@ const pathname = Astro.url.pathname;
           const wasOpen = !menu.classList.contains('hidden');
           toggleMenu(false);
           if (wasOpen) (trigger as HTMLElement).focus();
+        }
+      });
+
+      // Arrow/Home/End keyboard navigation inside the open menu
+      menu.addEventListener('keydown', (e: Event) => {
+        const key = (e as KeyboardEvent).key;
+        const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+        if (!items.length) return;
+        const idx = items.indexOf(document.activeElement as HTMLElement);
+        if (key === 'ArrowDown') {
+          (e as KeyboardEvent).preventDefault();
+          items[(idx + 1) % items.length]?.focus();
+        } else if (key === 'ArrowUp') {
+          (e as KeyboardEvent).preventDefault();
+          items[(idx - 1 + items.length) % items.length]?.focus();
+        } else if (key === 'Home') {
+          (e as KeyboardEvent).preventDefault();
+          items[0]?.focus();
+        } else if (key === 'End') {
+          (e as KeyboardEvent).preventDefault();
+          items[items.length - 1]?.focus();
         }
       });
     });
