@@ -1203,12 +1203,19 @@ const { locale = 'en' } = Astro.props;
       // (no pointer affordance), so ignore clicks on it.
       document.getElementById('provider-badge')?.addEventListener('click', async () => {
         if (this.account?.provider === 'mock') return;
-        const provs: ('mailtm' | 'inboxes' | 'tempmaillol' | 'guerrilla')[] = [
+        const allProviders: ('mailtm' | 'inboxes' | 'tempmaillol' | 'guerrilla')[] = [
           'mailtm',
           'inboxes',
           'tempmaillol',
           'guerrilla',
         ];
+        const activeProviders = new Set(
+          this.availableDomains.filter((d) => d.isActive && d.provider && d.provider !== 'mock').map((d) => d.provider)
+        );
+        const provs =
+          activeProviders.size > 0
+            ? allProviders.filter((p) => activeProviders.has(p) || p === this.account?.provider)
+            : (['mailtm', 'inboxes', 'guerrilla'] as const);
         const curIdx = provs.indexOf(this.account?.provider as any);
         const nextProvider = provs[(curIdx + 1) % provs.length] || 'mailtm';
         const i18n = (window as any).__TEMPO_I18N__;

@@ -9,7 +9,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DIST_DIR = path.join(__dirname, 'dist');
 
-const PORT = parseInt(process.env.PORT || '4321', 10);
+const rawPort = String(process.env.PORT || '4321').trim();
+const parsedPort = /^\d+$/.test(rawPort) ? parseInt(rawPort, 10) : null;
+const PORT = parsedPort ?? rawPort;
 const HOST = process.env.HOST || '0.0.0.0';
 
 // Canonical domain configuration
@@ -147,7 +149,7 @@ async function handleServerRequest(req, res) {
   }
 
   const hostHeader = (req.headers['host'] || '').split(':')[0].toLowerCase();
-  const protoHeader = (req.headers['x-forwarded-proto'] || '').toLowerCase();
+  const protoHeader = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
 
   // Local development check
   const isLocal =
@@ -401,7 +403,14 @@ async function handleServerRequest(req, res) {
   }
 }
 
-server.listen(PORT, HOST, () => {
-  console.log(`TempoEmails production server listening on http://${HOST}:${PORT}`);
+const onListen = () => {
+  const addr = typeof PORT === 'string' ? PORT : `http://${HOST}:${PORT}`;
+  console.log(`TempoEmails production server listening on ${addr}`);
   console.log(`Canonical domain: https://${canonicalHostname}`);
-});
+};
+
+if (typeof PORT === 'string') {
+  server.listen(PORT, onListen);
+} else {
+  server.listen(PORT, HOST, onListen);
+}

@@ -94,6 +94,7 @@ const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
 const PROXY_TIMEOUT_MS = 15000;
+const TEMPMAILLOL_API_KEY = (process.env.TEMPMAILLOL_API_KEY || '').trim();
 
 // `/api/mail/*` bypasses the static server's SECURITY_HEADERS block, so the
 // relay sets its own on every response (success and error alike).
@@ -133,7 +134,11 @@ export function buildUpstreamHeaders(provider, incomingHeaders = {}) {
     ...(PROVIDER_HEADERS[provider] || {}),
   };
   if (incomingHeaders['content-type']) headers['Content-Type'] = String(incomingHeaders['content-type']);
-  if (incomingHeaders['authorization']) headers['Authorization'] = String(incomingHeaders['authorization']);
+  if (incomingHeaders['authorization']) {
+    headers['Authorization'] = String(incomingHeaders['authorization']);
+  } else if (provider === 'tempmaillol' && TEMPMAILLOL_API_KEY) {
+    headers['Authorization'] = `Bearer ${TEMPMAILLOL_API_KEY}`;
+  }
   return headers;
 }
 
@@ -160,6 +165,18 @@ export async function handleMailProxy(req, res, pathWithQuery) {
       ...PROXY_SECURITY_HEADERS,
     });
     res.end(JSON.stringify({ error: 'Too many requests — please slow down' }));
+    return;
+  }
+
+  // Lightweight capability check so the client knows whether TempMail.lol has
+  // a server-side API key configured before offering it in the provider pool.
+  if (req.method === 'GET' && pathWithQuery.split('?')[0] === '/tempmaillol/_status') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...PROXY_SECURITY_HEADERS,
+    });
+    res.end(JSON.stringify({ configured: Boolean(TEMPMAILLOL_API_KEY) }));
     return;
   }
 

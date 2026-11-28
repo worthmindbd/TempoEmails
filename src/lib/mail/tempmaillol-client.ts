@@ -34,10 +34,20 @@ export class TempMailLolClient {
       'jazzemany.com',
       'tempmail.lol',
     ];
+    let configured = false;
+    try {
+      const res = await fetchWithTimeout('/api/mail/tempmaillol/_status', {}, 4000);
+      if (res.ok) {
+        const data = await res.json();
+        configured = Boolean(data?.configured);
+      }
+    } catch {
+      configured = false;
+    }
     return sampleDomains.map((domain, idx) => ({
       id: `tml_${idx}`,
       domain,
-      isActive: true,
+      isActive: configured,
       provider: 'tempmaillol' as const,
     }));
   }
