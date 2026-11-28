@@ -416,7 +416,18 @@ export class MailService {
     try {
       let detail: DetailedMailMessage;
       if (account.provider === 'mailtm' && account.token) {
-        detail = await MailTmClient.getMessageDetail(account.token, messageId, account.apiBase);
+        try {
+          detail = await MailTmClient.getMessageDetail(account.token, messageId, account.apiBase);
+        } catch (err: any) {
+          if (err?.message === 'UNAUTHORIZED' && account.password) {
+            const freshToken = await MailTmClient.login(account.address, account.password, account.apiBase);
+            account.token = freshToken;
+            this.persistRenewedAccount(account);
+            detail = await MailTmClient.getMessageDetail(freshToken, messageId, account.apiBase);
+          } else {
+            throw err;
+          }
+        }
       } else if (account.provider === 'inboxes') {
         detail = await InboxesClient.getMessageDetail(account.address, messageId);
       } else if (account.provider === 'tempmaillol') {
@@ -507,7 +518,7 @@ export class MailService {
       const i18n = typeof window !== 'undefined' ? (window as any).__TEMPO_I18N__ : undefined;
       const template =
         i18n?.toasts?.legacyInboxGone ||
-        'Your old 1secmail inbox ({address}) is no longer supported — created a fresh inbox instead.';
+        'Your old 1secmail inbox ({address}) is no longer supported; created a fresh inbox instead.';
       window.dispatchEvent(
         new CustomEvent('tempomail:toast', {
           detail: {

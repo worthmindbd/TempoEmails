@@ -52,7 +52,7 @@ const { locale = 'en' } = Astro.props;
   import { copyToClipboard } from '../../lib/utils/clipboard';
   import { formatRelativeTime, formatFullDateTime } from '../../lib/utils/date-formatter';
   import { generateQrCodeSvg } from '../../lib/utils/qrcode';
-  import { sanitizeEmailHtml, escapeHtml } from '../../lib/utils/sanitize';
+  import { sanitizeEmailHtml, escapeHtml, htmlToPlainText } from '../../lib/utils/sanitize';
   import { SITE_CONFIG } from '../../lib/config';
   import type { MailAccount, MailMessage, DetailedMailMessage, MailDomain } from '../../lib/mail/types';
 
@@ -145,7 +145,7 @@ const { locale = 'en' } = Astro.props;
           window.dispatchEvent(
             new CustomEvent('tempomail:toast', {
               detail: {
-                message: i18nWarn?.toasts?.mockFallback || 'All mail providers are unreachable right now — this is a simulated inbox and cannot receive real email.',
+                message: i18nWarn?.toasts?.mockFallback || 'All mail providers are unreachable right now. This is a simulated inbox and cannot receive real email.',
                 type: 'error',
                 duration: 6000,
               },
@@ -208,7 +208,7 @@ const { locale = 'en' } = Astro.props;
         opt.value = '';
         opt.disabled = true;
         opt.selected = true;
-        opt.textContent = i18n?.customModal?.domainsFailed || 'Could not load domains — please try again';
+        opt.textContent = i18n?.customModal?.domainsFailed || 'Could not load domains. Please try again';
         select.appendChild(opt);
         this.updateCustomPreview();
         return;
@@ -665,7 +665,7 @@ const { locale = 'en' } = Astro.props;
 
       // Plain text content
       if (textContent) {
-        textContent.textContent = msg.text || (Array.isArray(msg.html) ? msg.html.join('\n').replace(/<[^>]*>?/gm, '') : '');
+        textContent.textContent = msg.text || (Array.isArray(msg.html) ? htmlToPlainText(msg.html.join('\n')) : '');
       }
 
       // Only snap back to the HTML tab when a *different* message is opened.
@@ -838,7 +838,7 @@ const { locale = 'en' } = Astro.props;
         img?.addEventListener(
           'error',
           () => {
-            qrPlaceholder.textContent = i18n?.qrModal?.unavailable || 'QR code unavailable — check your connection and try again.';
+            qrPlaceholder.textContent = i18n?.qrModal?.unavailable || 'QR code unavailable. Check your connection and try again.';
           },
           { once: true }
         );
@@ -958,7 +958,7 @@ const { locale = 'en' } = Astro.props;
       const i18n = (window as any).__TEMPO_I18N__;
       const template =
         reason === 'auth'
-          ? i18n?.toasts?.inboxAuthLost || '{address} no longer accepts its password — the provider may have deleted it.'
+          ? i18n?.toasts?.inboxAuthLost || '{address} no longer accepts its password. The provider may have deleted it.'
           : i18n?.toasts?.inboxExpired || '{address} has expired. Generate a new address to keep receiving mail.';
       window.dispatchEvent(
         new CustomEvent('tempomail:toast', {
@@ -1350,9 +1350,12 @@ const { locale = 'en' } = Astro.props;
       // 11. Mobile back button
       document.getElementById('email-detail-back-btn')?.addEventListener('click', () => this.showListPane());
 
-      // Global Escape closes any open app modal (QR / custom / history).
+      // Global Escape closes any open app modal (QR / custom / history), unless
+      // ConfirmModal is currently open on top of it.
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
+        const confirmModal = document.getElementById('confirm-modal');
+        if (confirmModal && !confirmModal.classList.contains('pointer-events-none')) return;
         const openId = ['qr-modal', 'custom-modal', 'history-modal', 'access-modal'].find((id) => {
           const m = document.getElementById(id);
           return m && !m.classList.contains('pointer-events-none');

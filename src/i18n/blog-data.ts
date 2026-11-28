@@ -68,7 +68,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
     },
     {
       title: 'Understanding OTP Verification Codes: A Complete Guide',
-      description: "Everything you need to know about OTP verification codes — how they work, why they're used, and how to manage them effectively.",
+      description: "Everything you need to know about OTP verification codes: how they work, why they're used, and how to manage them effectively.",
       category: 'Security',
       date: '2026-08-01',
       slug: '/blog/understanding-otp-verification-codes/',
@@ -188,7 +188,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
       slug: '/blog/data-privacy-laws-explained/',
     },
     {
-      title: 'Guía definitiva de seguridad para cuentas online',
+      title: 'Guía práctica de seguridad para cuentas online',
       description: 'Proteja sus cuentas en Internet con esta guía completa sobre contraseñas fuertes, 2FA, seguridad de correo y privacidad digital.',
       category: 'Security',
       date: '2026-09-16',
@@ -216,7 +216,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
       slug: '/blog/why-use-temporary-email/',
     },
     {
-      title: 'Cómo evitar correos no deseados: La guía definitiva',
+      title: 'Cómo evitar correos no deseados: Guía práctica',
       description: 'Estrategias comprobadas para erradicar el spam de su bandeja de entrada mediante el uso de buzones temporales y gestión inteligente.',
       category: 'Guides',
       date: '2026-07-10',
@@ -268,7 +268,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
     },
     {
       title: 'Melhores práticas de privacidade de email para 2026',
-      description: 'Guia definitivo para proteger seu email: do uso de caixas descartáveis à prevenção de golpes de phishing e controle de acessos.',
+      description: 'Guia prático para proteger seu email: do uso de caixas descartáveis à prevenção de golpes de phishing e controle de acessos.',
       category: 'Privacy',
       date: '2026-08-05',
       slug: '/blog/email-privacy-best-practices/',
@@ -323,7 +323,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
       slug: '/blog/why-use-temporary-email/',
     },
     {
-      title: 'Como eliminar spams de vez: O guia definitivo',
+      title: 'Como evitar spams: Guia prático',
       description: 'Estratégias práticas e comprovadas para reduzir mensagens indesejadas usando endereços temporários descartáveis.',
       category: 'Guides',
       date: '2026-07-10',
@@ -430,7 +430,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
       slug: '/blog/why-use-temporary-email/',
     },
     {
-      title: 'Comment en finir avec les spams : Le guide ultime',
+      title: 'Comment éviter les spams : Le guide pratique',
       description: 'Stratégies éprouvées pour éradiquer les courriers indésirables grâce à des adresses temporaires et une gestion saine de vos comptes.',
       category: 'Guides',
       date: '2026-07-10',
@@ -644,7 +644,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
       slug: '/blog/why-use-temporary-email/',
     },
     {
-      title: '迷惑メール・スパムを撃退する究極のガイド',
+      title: '迷惑メール・スパム対策の実践ガイド',
       description: '使い捨てメールアドレスの賢い利用法や購読管理を通じて、受信トレイからスパムを一掃する実践テクニック。',
       category: 'Guides',
       date: '2026-07-10',
@@ -858,7 +858,7 @@ export const BLOG_ARTICLES: Record<Locale, BlogArticleData[]> = {
       slug: '/blog/why-use-temporary-email/',
     },
     {
-      title: 'Cara Menghilangkan Email Spam: Panduan Terbaik',
+      title: 'Cara Menghindari Email Spam: Panduan Praktis',
       description: 'Strategi teruji mengurangi email sampah di kotak masuk utama dengan memanfaatkan alamat sementara dan pemilahan akun.',
       category: 'Guides',
       date: '2026-07-10',

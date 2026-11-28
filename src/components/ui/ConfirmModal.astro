@@ -171,7 +171,7 @@ const t = useTranslation(locale);
       content.classList.add('scale-95');
     }
     // Only release the scroll lock when no other app dialog is still open.
-    const anyOtherOpen = ['qr-modal', 'custom-modal', 'history-modal'].some((id) => {
+    const anyOtherOpen = ['qr-modal', 'custom-modal', 'history-modal', 'access-modal'].some((id) => {
       const m = document.getElementById(id);
       return m && !m.classList.contains('pointer-events-none');
     });

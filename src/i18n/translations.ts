@@ -415,7 +415,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "preview": "Preview:",
       "cancel": "Cancel",
       "create": "Create Inbox",
-      "domainsFailed": "Could not load domains — please try again"
+      "domainsFailed": "Could not load domains. Please try again"
     },
     "accessModal": {
       "title": "Inbox login",
@@ -439,7 +439,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyLink": "Copy Address",
       "copiedLink": "Copied!",
       "close": "Close",
-      "unavailable": "QR code unavailable — check your connection and try again."
+      "unavailable": "QR code unavailable. Check your connection and try again."
     },
     "historyDrawer": {
       "title": "Recent Inboxes",
@@ -486,13 +486,13 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyFailed": "Failed to copy to clipboard",
       "otpCopied": "Verification code {code} copied!",
       "loadMessageFailed": "Failed to load message content.",
-      "mockFallback": "All mail providers are unreachable right now — this is a simulated inbox and cannot receive real email.",
-      "legacyInboxGone": "Your old 1secmail inbox ({address}) is no longer supported — created a fresh inbox instead.",
+      "mockFallback": "All mail providers are unreachable right now. This is a simulated inbox and cannot receive real email.",
+      "legacyInboxGone": "Your old 1secmail inbox ({address}) is no longer supported; created a fresh inbox instead.",
       "passwordCopied": "Password copied",
       "loginCopied": "Address and password copied",
       "loginFailed": "Wrong address or password.",
       "loginUnavailable": "Couldn't reach the mail provider. Try again in a moment.",
-      "inboxAuthLost": "{address} no longer accepts its password — the provider may have deleted it.",
+      "inboxAuthLost": "{address} no longer accepts its password. The provider may have deleted it.",
       "inboxExpired": "{address} has expired. Generate a new address to keep receiving mail."
     },
     "relativeTime": {
@@ -1195,7 +1195,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "preview": "Prévia:",
       "cancel": "Cancelar",
       "create": "Criar Caixa",
-      "domainsFailed": "Não foi possível carregar os domínios — tente novamente"
+      "domainsFailed": "Não foi possível carregar os domínios. Tente novamente"
     },
     "accessModal": {
       "title": "Acesso à caixa de entrada",
@@ -1219,7 +1219,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyLink": "Copiar endereço",
       "copiedLink": "Copiado!",
       "close": "Fechar",
-      "unavailable": "QR code indisponível — verifique sua conexão e tente novamente."
+      "unavailable": "QR code indisponível. Verifique sua conexão e tente novamente."
     },
     "historyDrawer": {
       "title": "Emails Recentes",
@@ -1266,13 +1266,13 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyFailed": "Falha ao copiar",
       "otpCopied": "Código de verificação {code} copiado!",
       "loadMessageFailed": "Falha ao carregar o conteúdo da mensagem.",
-      "mockFallback": "Todos os provedores de e-mail estão indisponíveis no momento — esta caixa é simulada e não recebe e-mails reais.",
-      "legacyInboxGone": "Sua caixa antiga do 1secmail ({address}) não é mais compatível — criamos uma nova caixa.",
+      "mockFallback": "Todos os provedores de e-mail estão indisponíveis no momento. Esta caixa é simulada e não recebe e-mails reais.",
+      "legacyInboxGone": "Sua caixa antiga do 1secmail ({address}) não é mais compatível; criamos uma nova caixa.",
       "passwordCopied": "Senha copiada",
       "loginCopied": "Endereço e senha copiados",
       "loginFailed": "Endereço ou senha incorretos.",
       "loginUnavailable": "Não foi possível contatar o provedor de e-mail. Tente novamente em instantes.",
-      "inboxAuthLost": "{address} não aceita mais a senha — o provedor pode tê-la excluído.",
+      "inboxAuthLost": "{address} não aceita mais a senha. O provedor pode tê-la excluído.",
       "inboxExpired": "{address} expirou. Gere um novo endereço para continuar recebendo e-mails."
     },
     "relativeTime": {
@@ -1585,7 +1585,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "preview": "Aperçu :",
       "cancel": "Annuler",
       "create": "Créer la boîte",
-      "domainsFailed": "Impossible de charger les domaines — veuillez réessayer"
+      "domainsFailed": "Impossible de charger les domaines. Veuillez réessayer"
     },
     "accessModal": {
       "title": "Connexion à la boîte",
@@ -1609,7 +1609,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyLink": "Copier l’adresse",
       "copiedLink": "Copiée !",
       "close": "Fermer",
-      "unavailable": "QR code indisponible — vérifiez votre connexion et réessayez."
+      "unavailable": "QR code indisponible. Vérifiez votre connexion et réessayez."
     },
     "historyDrawer": {
       "title": "Boîtes Récentes",
@@ -1656,13 +1656,13 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyFailed": "Échec de la copie",
       "otpCopied": "Code de vérification {code} copié !",
       "loadMessageFailed": "Impossible de charger le contenu du message.",
-      "mockFallback": "Tous les fournisseurs de messagerie sont inaccessibles pour le moment — cette boîte est simulée et ne peut pas recevoir de vrais e-mails.",
-      "legacyInboxGone": "Votre ancienne boîte 1secmail ({address}) n’est plus prise en charge — une nouvelle boîte a été créée.",
+      "mockFallback": "Tous les fournisseurs de messagerie sont inaccessibles pour le moment. Cette boîte est simulée et ne peut pas recevoir de vrais e-mails.",
+      "legacyInboxGone": "Votre ancienne boîte 1secmail ({address}) n’est plus prise en charge ; une nouvelle boîte a été créée.",
       "passwordCopied": "Mot de passe copié",
       "loginCopied": "Adresse et mot de passe copiés",
       "loginFailed": "Adresse ou mot de passe incorrect.",
       "loginUnavailable": "Impossible de joindre le fournisseur de messagerie. Réessayez dans un instant.",
-      "inboxAuthLost": "{address} n'accepte plus son mot de passe — le fournisseur l'a peut-être supprimée.",
+      "inboxAuthLost": "{address} n'accepte plus son mot de passe. Le fournisseur l'a peut-être supprimée.",
       "inboxExpired": "{address} a expiré. Générez une nouvelle adresse pour continuer à recevoir des e-mails."
     },
     "relativeTime": {
@@ -1975,7 +1975,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "preview": "Vorschau:",
       "cancel": "Abbrechen",
       "create": "Postfach Erstellen",
-      "domainsFailed": "Domains konnten nicht geladen werden — bitte erneut versuchen"
+      "domainsFailed": "Domains konnten nicht geladen werden. Bitte erneut versuchen"
     },
     "accessModal": {
       "title": "Postfach-Login",
@@ -1999,7 +1999,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyLink": "Adresse kopieren",
       "copiedLink": "Kopiert!",
       "close": "Schließen",
-      "unavailable": "QR-Code nicht verfügbar — bitte Verbindung prüfen und erneut versuchen."
+      "unavailable": "QR-Code nicht verfügbar. Bitte Verbindung prüfen und erneut versuchen."
     },
     "historyDrawer": {
       "title": "Letzte Postfächer",
@@ -2046,13 +2046,13 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyFailed": "Kopieren fehlgeschlagen",
       "otpCopied": "Bestätigungscode {code} kopiert!",
       "loadMessageFailed": "Nachrichteninhalt konnte nicht geladen werden.",
-      "mockFallback": "Alle E-Mail-Anbieter sind derzeit nicht erreichbar — dieses Postfach ist simuliert und kann keine echten E-Mails empfangen.",
-      "legacyInboxGone": "Ihr altes 1secmail-Postfach ({address}) wird nicht mehr unterstützt — es wurde ein neues Postfach erstellt.",
+      "mockFallback": "Alle E-Mail-Anbieter sind derzeit nicht erreichbar. Dieses Postfach ist simuliert und kann keine echten E-Mails empfangen.",
+      "legacyInboxGone": "Ihr altes 1secmail-Postfach ({address}) wird nicht mehr unterstützt; es wurde ein neues Postfach erstellt.",
       "passwordCopied": "Passwort kopiert",
       "loginCopied": "Adresse und Passwort kopiert",
       "loginFailed": "Falsche Adresse oder falsches Passwort.",
       "loginUnavailable": "Der Mail-Anbieter ist nicht erreichbar. Versuche es gleich noch einmal.",
-      "inboxAuthLost": "{address} akzeptiert das Passwort nicht mehr – der Anbieter hat das Postfach möglicherweise gelöscht.",
+      "inboxAuthLost": "{address} akzeptiert das Passwort nicht mehr. Der Anbieter hat das Postfach möglicherweise gelöscht.",
       "inboxExpired": "{address} ist abgelaufen. Erstelle eine neue Adresse, um weiter E-Mails zu empfangen."
     },
     "relativeTime": {
@@ -2755,7 +2755,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "preview": "معاينة:",
       "cancel": "إلغاء",
       "create": "إنشاء البريد",
-      "domainsFailed": "تعذّر تحميل النطاقات — يرجى المحاولة مرة أخرى"
+      "domainsFailed": "تعذّر تحميل النطاقات. يرجى المحاولة مرة أخرى"
     },
     "accessModal": {
       "title": "الدخول إلى صندوق البريد",
@@ -2779,7 +2779,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyLink": "نسخ العنوان",
       "copiedLink": "تم النسخ!",
       "close": "إغلاق",
-      "unavailable": "رمز QR غير متاح — تحقق من اتصالك وأعد المحاولة."
+      "unavailable": "رمز QR غير متاح. تحقق من اتصالك وأعد المحاولة."
     },
     "historyDrawer": {
       "title": "الصناديق السابقة",
@@ -2826,13 +2826,13 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyFailed": "فشل النسخ",
       "otpCopied": "تم نسخ رمز التحقق {code}!",
       "loadMessageFailed": "فشل تحميل محتوى الرسالة.",
-      "mockFallback": "جميع مزوّدي البريد غير متاحين حاليًا — هذا صندوق محاكاة ولا يمكنه استقبال رسائل حقيقية.",
-      "legacyInboxGone": "صندوق 1secmail القديم ({address}) لم يعد مدعومًا — تم إنشاء صندوق جديد.",
+      "mockFallback": "جميع مزوّدي البريد غير متاحين حاليًا. هذا صندوق محاكاة ولا يمكنه استقبال رسائل حقيقية.",
+      "legacyInboxGone": "صندوق 1secmail القديم ({address}) لم يعد مدعومًا؛ تم إنشاء صندوق جديد.",
       "passwordCopied": "تم نسخ كلمة المرور",
       "loginCopied": "تم نسخ العنوان وكلمة المرور",
       "loginFailed": "العنوان أو كلمة المرور غير صحيحة.",
       "loginUnavailable": "تعذّر الوصول إلى مزوّد البريد. حاول مرة أخرى بعد قليل.",
-      "inboxAuthLost": "لم يعد {address} يقبل كلمة المرور — ربما حذفه المزوّد.",
+      "inboxAuthLost": "لم يعد {address} يقبل كلمة المرور. ربما حذفه المزوّد.",
       "inboxExpired": "انتهت صلاحية {address}. أنشئ عنوانًا جديدًا لمواصلة استلام البريد."
     },
     "relativeTime": {
@@ -3145,7 +3145,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "preview": "Pratinjau:",
       "cancel": "Batal",
       "create": "Buat Email",
-      "domainsFailed": "Domain tidak dapat dimuat — silakan coba lagi"
+      "domainsFailed": "Domain tidak dapat dimuat. Silakan coba lagi"
     },
     "accessModal": {
       "title": "Login kotak masuk",
@@ -3169,7 +3169,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyLink": "Salin Alamat",
       "copiedLink": "Tersalin!",
       "close": "Tutup",
-      "unavailable": "Kode QR tidak tersedia — periksa koneksi Anda lalu coba lagi."
+      "unavailable": "Kode QR tidak tersedia. Periksa koneksi Anda lalu coba lagi."
     },
     "historyDrawer": {
       "title": "Riwayat Email",
@@ -3216,13 +3216,13 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
       "copyFailed": "Gagal menyalin",
       "otpCopied": "Kode verifikasi {code} berhasil disalin!",
       "loadMessageFailed": "Gagal memuat konten pesan.",
-      "mockFallback": "Semua penyedia email sedang tidak dapat diakses — kotak masuk ini adalah simulasi dan tidak dapat menerima email asli.",
-      "legacyInboxGone": "Kotak 1secmail lama Anda ({address}) tidak lagi didukung — kotak baru telah dibuat.",
+      "mockFallback": "Semua penyedia email sedang tidak dapat diakses. Kotak masuk ini adalah simulasi dan tidak dapat menerima email asli.",
+      "legacyInboxGone": "Kotak 1secmail lama Anda ({address}) tidak lagi didukung; kotak baru telah dibuat.",
       "passwordCopied": "Kata sandi disalin",
       "loginCopied": "Alamat dan kata sandi disalin",
       "loginFailed": "Alamat atau kata sandi salah.",
       "loginUnavailable": "Tidak dapat menghubungi penyedia email. Coba lagi sebentar lagi.",
-      "inboxAuthLost": "{address} tidak lagi menerima kata sandinya — penyedia mungkin telah menghapusnya.",
+      "inboxAuthLost": "{address} tidak lagi menerima kata sandinya. Penyedia mungkin telah menghapusnya.",
       "inboxExpired": "{address} telah kedaluwarsa. Buat alamat baru untuk terus menerima email."
     },
     "relativeTime": {

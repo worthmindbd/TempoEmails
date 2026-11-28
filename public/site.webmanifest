@@ -1,10 +1,10 @@
 {
   "name": "TempoEmails — Disposable Temporary Email",
   "short_name": "TempoEmails",
-  "description": "Instant, anonymous disposable email addresses with automatic OTP verification code extraction.",
+  "description": "Disposable temporary email addresses with automatic OTP verification code detection.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0e0e11",
+  "background_color": "#0e0d0c",
   "theme_color": "#ea2804",
   "icons": [
     {

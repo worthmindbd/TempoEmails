@@ -272,12 +272,10 @@ const organizationSchema = {
       {clientI18nPayload.a11y.skipToContent}
     </a>
 
-    <!-- Atmosphere: ember glow + faint grid at the top of the page, film grain everywhere -->
-    <!-- Negative z-index keeps these behind content without making <main> a
+    <!-- Atmosphere: subtle ember glow at the top of the page -->
+    <!-- Negative z-index keeps this behind content without making <main> a
          stacking context (which would trap the app's dialogs under the header). -->
     <div class="absolute inset-x-0 top-0 h-[56rem] bg-atmosphere pointer-events-none -z-1" aria-hidden="true"></div>
-    <div class="absolute inset-x-0 top-0 h-[40rem] bg-grid pointer-events-none -z-1 opacity-70" aria-hidden="true"></div>
-    <div class="fixed inset-0 bg-noise pointer-events-none -z-1" aria-hidden="true"></div>
 
     <Header currentLocale={currentLocale} isApp={isApp} />
 

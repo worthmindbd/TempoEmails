@@ -95,7 +95,6 @@ html.dark {
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 /* ---------------------------------------------------------------- base */
@@ -162,7 +161,6 @@ p {
 }
 
 /* Tight Latin display tracking crowds CJK glyphs. */
-:lang(zh) :is(.font-display, .section-title),
 :lang(ja) :is(.font-display, .section-title) {
   letter-spacing: -0.01em !important;
 }
@@ -428,34 +426,6 @@ html.dark .bg-atmosphere {
     radial-gradient(32rem 22rem at 88% 4rem, color-mix(in srgb, var(--brand-glow) 10%, transparent), transparent 70%);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-}
-
-/* Fine film grain to take the digital flatness off large surfaces. */
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-}
-
-html.dark .bg-noise {
-  opacity: 0.05;
-  mix-blend-mode: screen;
-}
-
-.text-gradient {
-  background: linear-gradient(100deg, var(--brand) 10%, var(--brand-glow) 60%, var(--brand) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ----------------------------------------------------------- motion */
 
 /* Scroll reveal: hidden state only applies once JS has flagged the page, so
@@ -642,6 +612,7 @@ html.dark .bg-noise {
   background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .content-body table {

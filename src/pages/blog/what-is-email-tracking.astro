@@ -12,7 +12,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
   faqItems={[
     {
       question: "Can an email tracking pixel infect my device with malware?",
-      answer: "A 1x1 tracking pixel by itself cannot install malware — it only logs that your client requested an image. The real risk is what it leaks (IP address, device, open time) and that confirmed-active inboxes get more phishing. Block remote images by default and never allow them for unknown senders."
+      answer: "A 1x1 tracking pixel by itself cannot install malware: it only logs that your client requested an image. The real risk is what it leaks (IP address, device, open time) and that confirmed-active inboxes get more phishing. Block remote images by default and never allow them for unknown senders."
     },
     {
       question: "Does Gmail block email tracking automatically?",
@@ -24,7 +24,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
     },
     {
       question: "Is email tracking legal under GDPR and similar laws?",
-      answer: "In many jurisdictions, invisible open and click tracking without clear consent is on shaky legal ground — regulators treat it as personal-data processing. Regardless of the legal debate, you can defend yourself technically today: block remote content, strip tracking links, and never hand your real address to low-trust sites."
+      answer: "In many jurisdictions, invisible open and click tracking without clear consent is on shaky legal ground, as regulators treat it as personal-data processing. Regardless of the legal debate, you can defend yourself technically today: block remote content, strip tracking links, and never hand your real address to low-trust sites."
     },
     {
       question: "Does disposable temporary email stop tracking completely?",
@@ -61,7 +61,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
   </p>
 
   <p>
-    <code class="px-2 py-1 bg-ink/6 rounded font-mono text-xs text-accent-text">&lt;img src="https://tracker.analytics-company.com/pixel.gif?uid=usr_9f823a&amp;cid=camp_8172" width="1" height="1" style="display:none;" /&gt;</code>
+    <code>&lt;img src="https://tracker.analytics-company.com/pixel.gif?uid=usr_9f823a&amp;cid=camp_8172" width="1" height="1" style="display:none;" /&gt;</code>
   </p>
 
   <p>
@@ -85,7 +85,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
   </p>
 
   <p>
-    <code class="px-2 py-1 bg-ink/6 rounded font-mono text-xs text-accent-text">https://click.marketing.net/track?r=aHR0cHM6Ly9leGFtcGxlLmNvbS9hcnRpY2xl&amp;id=987123</code>
+    <code>https://click.marketing.net/track?r=aHR0cHM6Ly9leGFtcGxlLmNvbS9hcnRpY2xl&amp;id=987123</code>
   </p>
 
   <p>

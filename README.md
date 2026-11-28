@@ -1,37 +1,37 @@
-# TempoEmails — Instant Disposable Email
+# TempoEmails — Disposable Temporary Email
 
-A modern, privacy-first temporary email web app. Generate a burner inbox in one click, receive emails instantly, auto-detect OTP codes, and forget it all when you close the tab. No registration, no database, no logs.
+A privacy-first temporary email web app. Get a disposable inbox as soon as the page loads, receive emails with 10-second polling, auto-detect OTP codes, and cache messages locally in your browser. No registration required.
 
-**Live multilingual app + SEO content site** built with Astro, Tailwind CSS v4, and vanilla TypeScript — zero framework runtime. The interactive inbox (`/`) ships alongside localized homepages (`/[lang]/`), 15 blog articles, and about/contact/legal pages.
+**Multilingual app + SEO content site** built with Astro, Tailwind CSS v4, and vanilla TypeScript — zero framework runtime. The interactive inbox (`/`) ships alongside localized homepages (`/[lang]/`), 15 blog articles, and about/contact/legal pages.
 
 ---
 
-## ✨ Features
+## Features
 
-- **Instant inbox generation** — one click, no sign-up required
-- **5 live mail provider backends** with automatic failover (Mail.tm/Mail.gw, Inboxes, TempMail.lol, Guerrilla Mail, + offline mock; 1secmail legacy accounts are migrated)
-- **40+ available domains** — pick a random one or choose a custom username + domain
+- **Instant inbox on load** — ready as soon as the page opens, no sign-up required
+- **Multiple upstream mail providers** with automatic failover (Mail.tm/Mail.gw, Inboxes, TempMail.lol when `TEMPMAILLOL_API_KEY` is configured, Guerrilla Mail, plus an offline simulated fallback; legacy 1secmail accounts are migrated)
+- **Custom username & domain picker** — pick a random domain or choose a custom username on supported providers
 - **Smart OTP extraction** — keyword-proximity engine detects 4–8 digit verification codes (including space-grouped codes) from subject and body
 - **Verification link detection** — finds confirm/activate/verify URLs automatically (https-only)
 - **1-click copy** for email address, OTP codes, and verification links
-- **Real-time delivery** — SSE push for Mail.tm, 10-second polling with visual progress for others (pauses when tab hidden)
+- **Auto-refresh polling** — 10-second polling with visual countdown (pauses when tab is hidden)
 - **Audio chime notifications** — synthesized via Web Audio API (no audio files), throttled on bursts
 - **Multi-inbox history** — up to 25 saved inboxes, instantly switchable
 - **QR code mobile handoff** — scan to open your temp address on another device
-- **HTML + plain text views** — sanitized HTML (scripts/forms/trackers stripped) in a sandboxed iframe, monospace for text
+- **HTML + plain text views** — sanitized HTML (scripts/forms/tracking pixels stripped) in a sandboxed iframe, monospace for text
 - **Email download** as `.txt`
 - **Dark / light theme** — localStorage persistence, zero-FOUC init
 - **Responsive split-pane** — desktop shows inbox + detail side-by-side; mobile switches full-screen
-- **Offline resilience** — message caching in localStorage, mock provider as ultimate fallback
-- **10 locales** — en, es, pt, fr, de, ru, zh, ja, ar, id with hreflang + sitemap
+- **Offline resilience** — message caching in localStorage, simulated mock provider as ultimate fallback
+- **8 locales** — en, es, pt, fr, de, ja, ar, id with hreflang + sitemap
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Framework | [Astro](https://astro.build) (static-first, island architecture) |
+| Framework | [Astro](https://astro.build) (static-first) |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/vite` |
 | Language | TypeScript (client-side), Astro components |
 | Runtime UI | 100% vanilla JS — no React/Vue/Svelte |
@@ -43,22 +43,7 @@ A modern, privacy-first temporary email web app. Generate a burner inbox in one 
 
 ---
 
-## 🛠 Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | [Astro](https://astro.build) (static-first, island architecture) |
-| Styling | [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/vite` |
-| Language | TypeScript (client-side), Astro components |
-| Runtime UI | 100% vanilla JS — no React/Vue/Svelte |
-| State | `localStorage` via `StorageManager` class |
-| Audio | Web Audio API (synthesized chime) |
-| QR Codes | [qrserver.com](https://goqr.me/api/) external API |
-| Fonts | Bricolage Grotesque · Geist · Geist Mono (Google Fonts) |
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ```bash
 # Install dependencies
@@ -70,19 +55,19 @@ npm run dev
 # Build for production
 npm run build
 
-# Preview production build
-npm run preview
+# Start production server (localhost:4321, includes /api/mail/* proxy)
+npm start
 ```
 
-### 🚀 Dokploy VPS Deployment (Nixpacks)
+### Dokploy VPS Deployment (Nixpacks)
 
-TempoEmails is pre-configured for one-click deployment on **Dokploy** using Nixpacks:
+TempoEmails is configured for deployment on **Dokploy** using Nixpacks:
 
 1. Create an Application in Dokploy connected to this Git repository.
 2. Set **Build Type** to `Nixpacks` and **Publish Directory** to `dist`.
 3. Add your domain (e.g., `tempoemails.com`) with SSL enabled in the Domains tab.
 
-For step-by-step instructions, see [DOKPLOY_DEPLOYMENT.md](./DOKPLOY_DEPLOYMENT.md).
+For step-by-step instructions, see [DOKPLOY_DEPLOYMENT.md](./DOKPLOY_DEPLOYMENT.md) and [`.env.example`](./.env.example).
 
 > Set `SITE_URL` and all `PUBLIC_*` env vars **before** `npm run build` — they are baked into the static HTML (canonical URLs, SEO tags, analytics).
 
@@ -108,7 +93,7 @@ For step-by-step instructions, see [DOKPLOY_DEPLOYMENT.md](./DOKPLOY_DEPLOYMENT.
 src/
 ├── pages/
 │   ├── index.astro              # English app entry (hero + MailboxManager + sections)
-│   ├── [lang]/index.astro       # Localized homepages (es, pt, fr, de, ru, zh, ja, ar, id)
+│   ├── [lang]/index.astro       # Localized homepages (es, pt, fr, de, ja, ar, id)
 │   ├── about.astro, contact.astro, privacy-policy.astro, terms-of-service.astro, disclaimer.astro
 │   ├── blog/index.astro + blog/*.astro (15 articles)
 │   ├── 404.astro, [lang]/404.astro
@@ -155,8 +140,7 @@ src/
 │   │   ├── inboxes-client.ts    # Inboxes.com / GetNada / AirMail (18+ domains)
 │   │   ├── tempmaillol-client.ts # TempMail.lol (token auth)
 │   │   ├── guerrilla-client.ts  # Guerrilla Mail (per-account session auth)
-│   │   ├── secmail-client.ts    # 1secmail legacy (API shut down; stored accounts migrate)
-│   │   └── mock-client.ts       # Offline fallback with sample emails
+│   │   └── mock-client.ts       # Offline fallback with sample emails (legacy 1secmail accounts migrate in service.ts)
 │   └── utils/
 │       ├── otp-extractor.ts     # Keyword-proximity OTP + verification link extraction
 │       ├── clipboard.ts         # Clipboard API with fallback

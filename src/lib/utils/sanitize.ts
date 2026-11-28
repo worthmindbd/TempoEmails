@@ -87,6 +87,27 @@ export function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Extracts readable plain text from an HTML email body without leaking
+ * `<style>` or `<script>` block contents.
+ */
+export function htmlToPlainText(html: string): string {
+  if (!html) return '';
+  if (typeof DOMParser !== 'undefined') {
+    try {
+      const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
+      doc.querySelectorAll('script, style, noscript, template').forEach((el) => el.remove());
+      return (doc.body.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+    } catch {
+      // Fall through to regex stripping
+    }
+  }
+  return html
+    .replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]*>?/gm, '')
+    .trim();
+}
+
 export function sanitizeEmailHtml(html: string): string {
   if (!html) return '';
   if (typeof DOMParser === 'undefined') {

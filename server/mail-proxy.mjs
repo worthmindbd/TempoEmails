@@ -148,7 +148,7 @@ export function buildUpstreamHeaders(provider, incomingHeaders = {}) {
  */
 export async function handleMailProxy(req, res, pathWithQuery) {
   if (req.method === 'OPTIONS') {
-    res.writeHead(204, { Allow: 'GET, POST, DELETE, OPTIONS' });
+    res.writeHead(204, { Allow: 'GET, POST, DELETE, OPTIONS', ...PROXY_SECURITY_HEADERS });
     res.end();
     return;
   }
@@ -234,6 +234,10 @@ export async function handleMailProxy(req, res, pathWithQuery) {
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PROXY_TIMEOUT_MS);
+  const onClientClose = () => {
+    if (!res.writableEnded) controller.abort();
+  };
+  res.on('close', onClientClose);
 
   try {
     const upstreamRes = await fetch(target, {
@@ -273,12 +277,6 @@ export async function handleMailProxy(req, res, pathWithQuery) {
       ...PROXY_SECURITY_HEADERS,
     };
     res.writeHead(upstreamRes.status, outHeaders);
-
-    if (req.method === 'HEAD') {
-      res.end();
-      return;
-    }
-
     res.end(buf);
   } catch (err) {
     const timedOut = err instanceof Error && err.name === 'AbortError';
@@ -289,5 +287,6 @@ export async function handleMailProxy(req, res, pathWithQuery) {
     res.end(JSON.stringify({ error: timedOut ? 'Upstream timeout' : 'Upstream fetch failed' }));
   } finally {
     clearTimeout(timer);
+    res.off('close', onClientClose);
   }
 }

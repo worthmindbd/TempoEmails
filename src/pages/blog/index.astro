@@ -120,26 +120,19 @@ const [lead, ...rest] = articles;
         <a
           href={getLocalizedPath(lead.slug, currentLocale)}
           data-category={lead.category}
-          class="blog-card group mt-12 surface-raised card-hover rounded-[2rem] p-2 grid md:grid-cols-[1.1fr_1fr] gap-2"
+          class="blog-card group mt-12 surface-raised card-hover rounded-[2rem] p-7 sm:p-10 lg:p-12 flex flex-col"
         >
-          <div class="relative min-h-56 md:min-h-80 rounded-[1.6rem] overflow-hidden bg-[#16120f]" aria-hidden="true">
-            <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_100%_100%,rgba(234,40,4,0.7),transparent_65%)] transition-transform duration-700 group-hover:scale-110"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(50%_60%_at_0%_0%,rgba(255,106,61,0.25),transparent_70%)]"></div>
-            <span class="absolute bottom-5 start-6 font-display text-[7rem] leading-none font-bold tracking-tighter text-white/10">01</span>
+          <div class="flex items-center gap-2 text-sm text-subtle">
+            <span class="font-medium text-accent-text">{getCategoryLabel(lead.category)}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={lead.date}>{formatDate(lead.date)}</time>
           </div>
-          <div class="p-6 sm:p-10 flex flex-col">
-            <div class="flex items-center gap-2 text-sm text-subtle">
-              <span class="font-medium text-accent-text">{getCategoryLabel(lead.category)}</span>
-              <span aria-hidden="true">·</span>
-              <time datetime={lead.date}>{formatDate(lead.date)}</time>
-            </div>
-            <h2 class="mt-4 font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-ink group-hover:text-accent-text transition-colors">{lead.title}</h2>
-            <p class="mt-4 text-base text-muted leading-relaxed line-clamp-3">{lead.description}</p>
-            <span class="mt-auto pt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-              {t.common.readArticle}
-              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </span>
-          </div>
+          <h2 class="mt-4 font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-ink group-hover:text-accent-text transition-colors max-w-3xl">{lead.title}</h2>
+          <p class="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">{lead.description}</p>
+          <span class="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+            {t.common.readArticle}
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </span>
         </a>
       )}
 

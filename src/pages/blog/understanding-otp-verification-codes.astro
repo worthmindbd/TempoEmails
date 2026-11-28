@@ -19,7 +19,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 
   <h2>What Is an OTP (One-Time Password)?</h2>
   <p>
-    A One-Time Password is an automatically generated sequence of characters that authenticates a user for a single login session or transaction. Unlike static passwords—which remain identical until a user manually updates them—an OTP is dynamically generated, possesses a brief validity window (typically 30 seconds to 15 minutes), and becomes completely invalid once consumed or expired.
+    A One-Time Password is an automatically generated code that authenticates a user for a single login session or transaction. Unlike static passwords, which stay the same until you change them, an OTP is generated for each request, expires after a short window (typically 30 seconds to 15 minutes), and stops working once used or expired.
   </p>
 
   <blockquote>
@@ -59,7 +59,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
     <li><strong>Entropy Generation:</strong> The backend authentication engine uses a cryptographically secure pseudo-random number generator (CSPRNG) to generate a numeric or alphanumeric string (e.g., <code>849-215</code>).</li>
     <li><strong>Hashing & Storage:</strong> Instead of saving the raw OTP in plaintext, secure systems store a salted cryptographic hash of the code in an in-memory cache (like Redis) alongside an expiration timestamp (TTL, commonly 300 to 600 seconds) and an attempt counter (to prevent brute forcing).</li>
     <li><strong>Dispatch:</strong> The application triggers a transactional email template via SMTP or an API gateway (e.g., Postmark, SendGrid, Amazon SES) addressed to your mailbox.</li>
-    <li><strong>Verification & Consumption:</strong> Upon receiving the code, you input it into the web form. The server hashes your submission, compares it against the cached hash, and—if matching and within the validity window—authenticates the session and immediately destroys the token.</li>
+    <li><strong>Verification & Consumption:</strong> Upon receiving the code, you enter it into the web form. The server hashes your submission, compares it against the cached hash, and, if it matches before expiring, authenticates the session and destroys the token.</li>
   </ol>
 
   <h2>How TempoEmails Streamlines OTP Verification</h2>

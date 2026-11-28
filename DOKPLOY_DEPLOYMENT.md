@@ -6,9 +6,9 @@ Dokploy and its built-in **Traefik** reverse proxy handle build packaging, stati
 
 ---
 
-## ⚙️ Environment Variables (`prod.env`)
+## ⚙️ Environment Variables (`.env.example`)
 
-Refer to [`prod.env`](./prod.env):
+Refer to [`.env.example`](./.env.example):
 
 | Variable | Description | Example | When needed |
 | :--- | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ Refer to [`prod.env`](./prod.env):
 5. In the **Build** tab:
    - **Build Type**: Select **`Nixpacks`**.
 6. In the **Environment Variables** tab:
-   - Paste the contents of your [`prod.env`](./prod.env) file.
+   - Paste the environment variables from [`.env.example`](./.env.example) with your production values.
    - Make sure `SITE_URL` matches your public domain (it controls canonical redirects and SEO tags) and that all `PUBLIC_*` values are set **before** the build step.
    - `TRUST_PROXY=1` is preset in `nixpacks.toml`; set `TRUST_PROXY=2` here if Cloudflare (proxied) sits in front of Traefik.
 7. In the **Domains** tab:

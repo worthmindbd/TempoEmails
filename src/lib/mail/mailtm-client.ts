@@ -5,10 +5,13 @@ import { fetchWithTimeout } from '../utils/fetch-with-timeout';
 const PROXY_BASE = '/api/mail/mailtm';
 const PROXY_BASE_GW = '/api/mail/mailgw';
 const FETCH_TIMEOUT_MS = 10000;
+const MAILGW_DOMAIN_TIMEOUT_MS = 2500;
+const MAILGW_COOLDOWN_MS = 5 * 60 * 1000;
 
 // Mail.gw uses its own domain namespace — track which proxy base served each
 // domain so account creation POSTs to the backend that actually owns it.
 const domainApiBase = new Map<string, string>();
+let mailgwDownUntil = 0;
 
 export class MailTmClient {
   // The password is shown to the user as the key to reopen the inbox, so it
@@ -46,23 +49,28 @@ export class MailTmClient {
   }
 
   static async getDomains(): Promise<MailDomain[]> {
-    const endpoints: Array<{ base: string; apiBase: string }> = [
-      { base: `${PROXY_BASE}/domains`, apiBase: PROXY_BASE },
-      { base: `${PROXY_BASE_GW}/domains`, apiBase: PROXY_BASE_GW },
+    const endpoints: Array<{ base: string; apiBase: string; timeoutMs: number }> = [
+      { base: `${PROXY_BASE}/domains`, apiBase: PROXY_BASE, timeoutMs: FETCH_TIMEOUT_MS },
     ];
+    if (Date.now() >= mailgwDownUntil) {
+      endpoints.push({ base: `${PROXY_BASE_GW}/domains`, apiBase: PROXY_BASE_GW, timeoutMs: MAILGW_DOMAIN_TIMEOUT_MS });
+    }
     const domains: MailDomain[] = [];
 
     await Promise.allSettled(
-      endpoints.map(async ({ base, apiBase }) => {
+      endpoints.map(async ({ base, apiBase, timeoutMs }) => {
         try {
           const res = await fetchWithTimeout(
             base,
             {
               headers: { Accept: 'application/json' },
             },
-            FETCH_TIMEOUT_MS
+            timeoutMs
           );
-          if (!res.ok) return;
+          if (!res.ok) {
+            if (apiBase === PROXY_BASE_GW) mailgwDownUntil = Date.now() + MAILGW_COOLDOWN_MS;
+            return;
+          }
           const data = await res.json();
           const items = data['hydra:member'] || data;
           if (Array.isArray(items)) {
@@ -79,6 +87,7 @@ export class MailTmClient {
             });
           }
         } catch (err) {
+          if (apiBase === PROXY_BASE_GW) mailgwDownUntil = Date.now() + MAILGW_COOLDOWN_MS;
           console.warn(`Mail.tm domain fetch failed (${base}):`, err);
         }
       })
@@ -88,12 +97,16 @@ export class MailTmClient {
   }
 
   static async createAccount(usernamePrefix?: string, domainName?: string): Promise<MailAccount> {
-    const domains = await this.getDomains();
-    if (!domains.length) {
-      throw new Error('No domains available on Mail.tm / Mail.gw');
+    let domain = domainName;
+    if (!domain || !this.getApiBaseForDomain(domain)) {
+      const domains = await this.getDomains();
+      if (!domain) {
+        if (!domains.length) {
+          throw new Error('No domains available on Mail.tm / Mail.gw');
+        }
+        domain = domains[0].domain;
+      }
     }
-
-    const domain = domainName || domains[0].domain;
     const apiBase = this.getApiBaseForDomain(domain) || this.getApiBase(domain);
     if (usernamePrefix !== undefined) {
       const cleaned = usernamePrefix.toLowerCase().replace(/[^a-z0-9._-]/g, '');
@@ -343,6 +356,9 @@ export class MailTmClient {
     );
 
     if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error('UNAUTHORIZED');
+      }
       throw new Error(`Failed to fetch message detail: ${res.statusText}`);
     }
 

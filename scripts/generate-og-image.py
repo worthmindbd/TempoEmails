@@ -141,7 +141,7 @@ pill_h = 56
 img = draw_glass_card(img, [pill_x, pill_y, pill_x + pill_w, pill_y + pill_h], (30, 32, 44, 210), (60, 64, 85, 220), radius=28)
 draw = ImageDraw.Draw(img)
 draw.ellipse([pill_x + 22, pill_y + 21, pill_x + 36, pill_y + 35], fill=(34, 197, 94, 255))
-draw.text((pill_x + 48, pill_y + 13), "100% FREE & PRIVATE", font=font_mono_sm, fill=(205, 215, 235, 255))
+draw.text((pill_x + 48, pill_y + 13), "FREE · NO SIGN-UP", font=font_mono_sm, fill=(205, 215, 235, 255))
 
 # 2. Main Hero Headline
 curr_y = 280
@@ -188,10 +188,10 @@ draw.text((margin_x, curr_y), "Auto-extract verification codes, OTPs & activatio
 # 4. Feature Badges (Grid of 4 Glass Pills)
 curr_y += 95
 badges = [
-    ("Auto OTP Extraction", "lightning", (234, 40, 4, 35), (234, 40, 4, 190), (255, 130, 80, 255)),
-    ("100% Anonymous", "lock", (30, 50, 80, 180), (60, 100, 160, 200), (145, 195, 255, 255)),
-    ("Zero Logs Kept", "shield", (20, 50, 40, 180), (45, 115, 80, 200), (90, 230, 160, 255)),
-    ("10m - 30d Lifespan", "clock", (45, 30, 65, 180), (110, 70, 145, 200), (225, 170, 255, 255)),
+    ("Auto OTP Detection", "lightning", (234, 40, 4, 35), (234, 40, 4, 190), (255, 130, 80, 255)),
+    ("No Registration", "lock", (30, 50, 80, 180), (60, 100, 160, 200), (145, 195, 255, 255)),
+    ("Browser Cache", "shield", (20, 50, 40, 180), (45, 115, 80, 200), (90, 230, 160, 255)),
+    ("Receive-Only Inbox", "clock", (45, 30, 65, 180), (110, 70, 145, 200), (225, 170, 255, 255)),
 ]
 
 bx = margin_x
@@ -230,7 +230,7 @@ bottom_bbox = [margin_x, bottom_y, W - margin_x, bottom_y + 84]
 img = draw_glass_card(img, bottom_bbox, (18, 20, 28, 220), (45, 48, 65, 220), radius=26)
 draw = ImageDraw.Draw(img)
 draw.text((margin_x + 36, bottom_y + 24), "tempoemails.com", font=font_mono_bold, fill=(255, 255, 255, 255))
-draw.text((margin_x + 430, bottom_y + 26), "•  Free Burner Mail  •  Discord, Steam, OpenAI Ready  •  Zero Logs", font=font_body_sm, fill=(155, 160, 180, 255))
+draw.text((margin_x + 430, bottom_y + 26), "•  Disposable Inbox  •  Discord, Steam, OpenAI Ready  •  10s Polling", font=font_body_sm, fill=(155, 160, 180, 255))
 
 
 # --- RIGHT COLUMN: INTERACTIVE MAILBOX UI MOCKUP ---
@@ -297,10 +297,10 @@ draw.text((btn_x + 64, btn_y + 18), "COPY", font=font_mono_bold, fill=(255, 255,
 
 # Sub-status under email bar
 draw_clock(draw, card_x1 + 58, box_y + 148, size=20, color=(140, 145, 165, 255))
-draw.text((card_x1 + 78, box_y + 134), "Lifespan: 23h 59m remaining", font=font_mono_sm, fill=(140, 145, 165, 255))
+draw.text((card_x1 + 78, box_y + 134), "Receive-only · Saved in browser", font=font_mono_sm, fill=(140, 145, 165, 255))
 
-draw_refresh_icon(draw, card_x2 - 310, box_y + 148, size=20, color=(140, 145, 165, 255))
-draw.text((card_x2 - 290, box_y + 134), "Auto-refreshing (5s)", font=font_mono_sm, fill=(140, 145, 165, 255))
+draw_refresh_icon(draw, card_x2 - 330, box_y + 148, size=20, color=(140, 145, 165, 255))
+draw.text((card_x2 - 310, box_y + 134), "Auto-refreshing (10s)", font=font_mono_sm, fill=(140, 145, 165, 255))
 
 # Simulated Incoming Email Item (Glass Card)
 inbox_y = box_y + 190

@@ -224,40 +224,22 @@ const faqSchema = {
 </ContentLayout>
 
 <script>
+  import { copyToClipboard } from '../lib/utils/clipboard';
+
   // Copy email to clipboard with toast notification
   document.querySelectorAll<HTMLButtonElement>('.copy-email-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const email = btn.getAttribute('data-copy-email');
       if (!email) return;
 
-      try {
-        await navigator.clipboard.writeText(email);
+      const toastMsg = (btn.dataset.copiedToast || 'Copied {email} to clipboard!').replace('{email}', email);
+      const ok = await copyToClipboard(email, toastMsg);
+      if (ok) {
         const originalText = btn.textContent;
         btn.textContent = btn.dataset.copiedText || 'Copied!';
-
-        window.dispatchEvent(
-          new CustomEvent('tempomail:toast', {
-            detail: {
-              type: 'success',
-              message: (btn.dataset.copiedToast || 'Copied {email} to clipboard!').replace('{email}', email),
-              duration: 2500,
-            },
-          })
-        );
-
         setTimeout(() => {
           btn.textContent = originalText;
         }, 2000);
-      } catch {
-        window.dispatchEvent(
-          new CustomEvent('tempomail:toast', {
-            detail: {
-              type: 'error',
-              message: btn.dataset.failedToast || 'Failed to copy address',
-              duration: 2500,
-            },
-          })
-        );
       }
     });
   });

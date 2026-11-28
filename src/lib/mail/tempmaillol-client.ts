@@ -101,7 +101,7 @@ export class TempMailLolClient {
       const id = buildStableMessageId(token, e, index);
       const subject = e.subject || '(No Subject)';
       const text = e.body || '';
-      const html = e.html || (text ? `<pre>${text}</pre>` : '');
+      const html = e.html || '';
       const fromAddr = e.from || 'sender@domain.com';
 
       const extractedOtp = extractOtpCode(subject, `${text} ${html}`);

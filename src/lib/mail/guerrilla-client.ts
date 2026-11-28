@@ -1,6 +1,7 @@
 import type { MailAccount, MailDomain, MailMessage, DetailedMailMessage } from './types';
 import { extractOtpCode, extractVerificationLink } from '../utils/otp-extractor';
 import { fetchWithTimeout } from '../utils/fetch-with-timeout';
+import { htmlToPlainText } from '../utils/sanitize';
 
 const GUERRILLA_API = '/api/mail/guerrilla/ajax.php';
 const FETCH_TIMEOUT_MS = 10000;
@@ -14,6 +15,9 @@ export const GUERRILLA_DOMAINS = [
   'guerrillamailblock.com',
   'guerrillamail.net',
   'guerrillamail.org',
+  'guerrillamail.biz',
+  'guerrillamail.de',
+  'guerrillamail.info',
 ];
 
 /**
@@ -139,7 +143,7 @@ export class GuerrillaMailClient {
           to: [{ address: address || data.email || 'you@domain.com', name: 'You' }],
           subject,
           intro,
-          seen: Boolean(m.mail_read),
+          seen: Number(m.mail_read) === 1 || m.mail_read === true,
           createdAt: m.mail_timestamp ? new Date(m.mail_timestamp * 1000).toISOString() : new Date().toISOString(),
           extractedOtp: otp || undefined,
           provider: 'guerrilla' as const,
@@ -169,7 +173,7 @@ export class GuerrillaMailClient {
     const body = m.mail_body || '';
     const isHtml = /<[a-z][\s\S]*>/i.test(body);
 
-    const text = isHtml ? body.replace(/<[^>]*>?/gm, '') : body;
+    const text = isHtml ? htmlToPlainText(body) : body;
     const htmlArr = isHtml ? [body] : [];
 
     const extractedOtp = extractOtpCode(subject, body);

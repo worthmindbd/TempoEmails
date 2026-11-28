@@ -13,12 +13,12 @@ const items = t.features.items || [];
 
 // Bento placement per feature index (4-column grid on large screens).
 const spans = ['md:col-span-2', '', '', '', '', 'md:col-span-2'];
-const sampleAddresses = ['nova.k7x2@mail.tm', 'quiet-fern@getnada.com', 'v9q4r@guerrillamail.info'];
+const sampleAddresses = ['nova.k7x2@euploading.com', 'quiet-fern@getnada.com', 'v9q4r@guerrillamailblock.com'];
 ---
 
 <section id="features" class="px-5 sm:px-8 py-16 sm:py-24">
   <div class="max-w-6xl mx-auto">
-    <SectionHeading eyebrow={t.features.badge} title={t.features.title} subtitle={t.features.subtitle} />
+    <SectionHeading title={t.features.title} subtitle={t.features.subtitle} />
 
     <div class="mt-12 sm:mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {items.map((item, i) => (
@@ -95,7 +95,7 @@ const sampleAddresses = ['nova.k7x2@mail.tm', 'quiet-fern@getnada.com', 'v9q4r@g
             )}
             {i === 5 && (
               <div class="absolute inset-0 flex flex-col justify-center gap-1.5 max-w-sm">
-                {['inbox · 3', 'inbox · 1', 'inbox · 0'].map((label, j) => (
+                {[3, 1, 0].map((count, j) => (
                   <div
                     class:list={[
                       'flex items-center justify-between gap-3 h-9 px-3 rounded-xl border text-[13px]',
@@ -106,7 +106,7 @@ const sampleAddresses = ['nova.k7x2@mail.tm', 'quiet-fern@getnada.com', 'v9q4r@g
                       <span class:list={['w-2 h-2 rounded-full', j === 0 ? 'bg-accent' : 'bg-ink/20']}></span>
                       {sampleAddresses[j]}
                     </span>
-                    <span class="font-mono text-xs text-subtle shrink-0">{label}</span>
+                    <span class="font-mono text-xs text-subtle shrink-0">{count}</span>
                   </div>
                 ))}
               </div>
